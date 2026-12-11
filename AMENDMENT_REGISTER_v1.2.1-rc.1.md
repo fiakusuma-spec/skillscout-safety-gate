@@ -38,7 +38,7 @@
 ## Remaining verification
 
 1. Networked replacement success scenarios NRT-REP-01 through NRT-REP-07: NOT-TESTED.
-2. H8 and R0 platform runtime tests on all five surfaces: NOT-TESTED.
-3. Cross-platform adapter compatibility and knowledge-retrieval behaviour: NOT-TESTED.
+2. H8 and R0 platform runtime tests on five host surfaces across four ecosystems (ChatGPT has Skills and Custom GPT routes): NOT-TESTED.
+3. Cross-platform adapter compatibility and knowledge-retrieval behaviour across the four initial ecosystems: NOT-TESTED.
 4. Independent static audit of v1.2.1-rc.1: NOT COMPLETED.
 5. Public networked candidate fixtures and signed release attestation: pending owner publication approval.
