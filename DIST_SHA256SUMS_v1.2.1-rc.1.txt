@@ -1,0 +1,4 @@
+5e638d41dae326fb94e0d6f88a8661cce1c260609f9b24c0b45082c74dd6e1b1  skillscout-safety-gate-v1.2.1-rc.1-chatgpt-gpt.zip
+d5959954a0116d048a6b9d3ffd76ec7ef5398bbc1c20a59e7f704094814ef239  skillscout-safety-gate-v1.2.1-rc.1-skill.zip
+ce36fe695fe2bc26c982980c4a5b6dce7af1081395da3d20939a5e7173df8100  skillscout-safety-gate-v1.2.1-rc.1-source.zip
+d5959954a0116d048a6b9d3ffd76ec7ef5398bbc1c20a59e7f704094814ef239  skillscout-safety-gate.skill
