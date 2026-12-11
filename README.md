@@ -1,6 +1,8 @@
 # SkillScout & Safety Gate
 
-**v1.2.1-rc.1 · Release candidate · Private repository**
+**v1.2.1-rc.1 · Release candidate**
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Apache-2.0 licence](LICENSE) · [Citation](CITATION.cff) · [Release status](RELEASE_STATUS.md) · [Architecture](docs/ARCHITECTURE.md)
 
 > Evaluate AI tools and agent capabilities before you adopt them. Evidence first. Security decisions are fail-closed. No candidate is installed, executed, connected, authorised, or paid for by SkillScout.
 
