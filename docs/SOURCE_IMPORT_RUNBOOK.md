@@ -1,4 +1,6 @@
-# Source package import runbook — v1.2.1-rc.1
+# Source Package Import Runbook — Historical Record (v1.2.1-rc.1)
+
+> **CLOSED: source import completed.** This document records the completed import procedure for audit history. Do not repeat it or upload the archive again.
 
 ## Purpose
 
@@ -10,12 +12,12 @@ Expected filename after the maintainer uploads it to the root of this branch:
 
 `SkillScout_Repository_v1.2.1-rc.1_PRIVATE_READY_FOR_UPLOAD.zip`
 
-The archive contains the v1.2.1-rc.1 repository tree (157 entries: 156 files and directory metadata). It was locally inspected before delivery. The archive itself is a transfer package and must not remain as a committed repository artefact after import.
+The inspected archive contains 157 regular files and no explicit directory entries. `FILE_HASHES_SHA256.txt` contains 156 file hashes because the manifest does not hash itself. It was locally inspected before delivery. The archive itself is a transfer package and must not remain as a committed repository artefact after import.
 
 ## Preconditions
 
-- Work only on branch `repository/professionalize-v1.2.1-rc.1`.
-- Confirm the branch head is the current branch head. Do not operate on `main`.
+- Historical import branch: `repository/professionalize-v1.2.1-rc.1`.
+- The import is complete. Current work must use a new, focused branch and follow `docs/MAINTAINER_WORKFLOW.md`.
 - Read `AGENTS.md` and `.github/copilot-instructions.md`.
 - Inspect the archive directory listing and verify there are no absolute paths, parent-directory traversal entries, duplicate/case-colliding paths, or symlinks.
 - Do not run scripts, installers, candidate tools, binaries, package hooks, or MCP servers from the archive during import.
@@ -59,6 +61,6 @@ The archive contains the v1.2.1-rc.1 repository tree (157 entries: 156 files and
 - `SKILL.md`, the canonical security rubric, output schema, decision engine, technical specification, fixtures, and oracles all identify v1.2.1-rc.1 consistently.
 - D1–D6, H1–H13, B1–B3, Q1–Q9 and the no-operation boundary are unchanged from the approved package.
 - Platform runtime statuses remain NOT-TESTED.
-- The branch remains private and unmerged; no tag or release is created.
+- The imported source remains a release candidate; no platform is claimed SUPPORTED without runtime evidence.
 
 If an acceptance condition fails, stop and report it. Do not "fix" the source content as part of an import task.
