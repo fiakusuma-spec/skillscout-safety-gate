@@ -10,9 +10,9 @@ Do not repeat the source import or re-upload the source archive as a workaround.
 
 - Base branch: `repository/professionalize-v1.2.1-rc.1`.
 - Documentation alignment branch: `docs/landing-page-four-ecosystems-v1.2.1-rc.1`.
-- Default branch `main` has not been changed by this documentation task.
+- The reviewed documentation branch is prepared for promotion through a pull request; `main` remains unchanged until the maintainer approves the PR.
 - Repository visibility remains **PRIVATE**.
-- Public publication, stable tagging, and build attestation remain pending explicit owner approval.
+- PR merge, public repository visibility, stable tagging, and build attestation remain subject to maintainer approval and their respective release criteria.
 
 ## Product scope
 
