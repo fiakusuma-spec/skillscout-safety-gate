@@ -1,7 +1,7 @@
 # Security policy
 
 ## Reporting a weakness in SkillScout itself
-Report a gate bypass, an injection that changes a verdict, a decision-table defect, or a rendering escape privately, through the canonical repository's private vulnerability reporting (GitHub Security Advisories) at `https://github.com/fiakusuma-spec/skillscout-safety-gate`. Do not open a public issue for an unfixed bypass.
+Report a gate bypass, an injection that changes a verdict, a decision-table defect, or a rendering escape privately through GitHub Security Advisories at `https://github.com/fiakusuma-spec/skillscout-safety-gate/security/advisories/new`, when private vulnerability reporting is enabled for the repository. Do not open a public issue for an unfixed bypass. If the private reporting form is unavailable, contact the maintainer through the GitHub profile at `https://github.com/fiakusuma-spec` and request a private reporting channel; do not post exploit details publicly.
 
 Include:
 - the exact package version and its `RELEASE_DIGESTS.txt` digest;
