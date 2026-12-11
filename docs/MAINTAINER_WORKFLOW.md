@@ -1,7 +1,7 @@
 # Maintainer workflow
 
 ## Current phase
-The repository represents `v1.2.1-rc.1`, a private release candidate. All five declared host surfaces remain NOT-TESTED. No stable release, public tag, or build attestation has been issued.
+The repository represents `v1.2.1-rc.1`, a private release candidate. The initial scope is four ecosystems (ChatGPT, Claude, Google Gemini and GitHub Copilot), represented by five host-surface IDs because ChatGPT has separate Skills and Custom GPT routes. All five host surfaces remain NOT-TESTED. No stable release, public tag, or build attestation has been issued.
 
 ## Recommended sequence
 1. Preserve the current RC source and its checksums as an immutable baseline.
