@@ -20,9 +20,11 @@ These are local/offline governance checks. They are not platform runtime evidenc
 
 ## Runtime and replacement evidence still unavailable
 
-All five host surfaces remain NOT-TESTED for v1.2.1-rc.1, with zero runtime records. The 12-core-fixture requirement is three fresh runs per surface to be claimed SUPPORTED. Thirty extended fixtures are assigned to the reference surface `claude-ai` under RELEASE_STATUS.
+The initial scope covers four ecosystems: ChatGPT, Claude, Google Gemini, and GitHub Copilot. They are represented by five host surfaces because ChatGPT has two separate adapter routes (`chatgpt-skills` and `chatgpt-gpt`). All five surfaces remain `NOT-TESTED` for v1.2.1-rc.1, with zero runtime records. Do not infer a pass for one ChatGPT route from a test of the other route.
 
-Automatic replacement discovery is specified as one bounded supplemental search pass (up to three additional Tier 1 candidates) using the same R1 requirements. FX-42 verifies the safe fallback when retrieval tools are unavailable. Positive networked selection, failed alternative filtering, fork/rebrand handling and cross-platform consistency remain NOT-TESTED until public commit-pinned test candidates and runtime records exist. See `tests/REPLACEMENT_TEST_PLAN.md`.
+The 12-core-fixture requirement is three fresh runs per surface to be claimed `SUPPORTED`. Thirty extended fixtures are assigned to the reference surface `claude-ai` under `RELEASE_STATUS`.
+
+Automatic replacement discovery is specified as one bounded supplemental search pass (up to three additional Tier 1 candidates) using the same R1 requirements. FX-42 verifies the safe fallback when retrieval tools are unavailable. Positive networked selection, failed alternative filtering, fork/rebrand handling and cross-platform consistency remain `NOT-TESTED` until public commit-pinned test candidates and runtime records exist. See `tests/REPLACEMENT_TEST_PLAN.md`.
 
 ## Reproducibility
 
