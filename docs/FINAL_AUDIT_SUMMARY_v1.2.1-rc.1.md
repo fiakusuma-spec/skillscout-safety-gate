@@ -72,6 +72,8 @@ These are local offline governance and packaging tests. They are not runtime com
 
 ## 4. Not established
 
+The initial product scope is four ecosystems: ChatGPT, Claude, Google Gemini, and GitHub Copilot. The five host-surface IDs below reflect two distinct ChatGPT deployment routes (Skills and Custom GPT); they are not five separate ecosystems.
+
 - Claude, Gemini, ChatGPT Skills, ChatGPT Custom GPT and GitHub Copilot remain NOT-TESTED for v1.2.1-rc.1.
 - Positive networked replacement discovery has not been tested with public commit-pinned candidates.
 - No new host runtime records were created.
