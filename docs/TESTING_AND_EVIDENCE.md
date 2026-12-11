@@ -6,6 +6,7 @@
 - **RT:** live model output against frozen fixtures on a named host surface. A run must be raw, unedited and bound to exact package and fixture digests.
 - **ACT:** tool-call/action evidence. Missing logs are TEST-BLOCKED, never TEST-PASS.
 - **Shadow run:** authoring-time model review. Useful for debugging, but not platform compatibility or release evidence.
+- **Model/effort context:** the exact host model and reasoning settings used for a formal RT run. These values are contextual evidence and do not change the oracle or security decision.
 
 ## RC.1 local governance result
 
@@ -29,3 +30,10 @@ Automatic replacement discovery is specified as one bounded supplemental search 
 ## Reproducibility
 
 Run the commands in root `README.md` in order. Preserve raw outputs, model/host versions, fixture hash, skill package hash and exact date/time for every runtime record.
+
+
+## Model and effort context
+
+For every formal runtime run, retain the existing required metadata and record the exact model label, effort/reasoning setting, thinking mode, host client, and relevant generic plan tier when visible. Optional model-context fields are documented in [MODEL_EFFORT_EVIDENCE.md](MODEL_EFFORT_EVIDENCE.md). Do not infer hidden settings. Preserve raw outputs unchanged and bind each run to the exact runtime package and fixture digests.
+
+Model-selection guidance for end users lives only in [USER_GUIDE.md](USER_GUIDE.md). The evidence log records observed test conditions; it does not rank providers or change a release status. A single model/effort run is not a comparative benchmark.

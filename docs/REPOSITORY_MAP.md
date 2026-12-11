@@ -14,7 +14,9 @@ This repository separates the user-facing skill, reference governance material, 
 | `tests/ACCEPTANCE_TESTS.md` | Acceptance criteria | Maintainers and auditors |
 | `tests/RUNTIME_TEST_RUNBOOK.md` | Instructions for platform runtime testing | Test operators |
 | `tests/REPLACEMENT_TEST_PLAN.md` | Networked replacement discovery test plan | Test operators |
-| `docs/` | Product, research, release, and evidence documentation | All readers |
+| `docs/USER_GUIDE.md` | Quick start, model/effort guidance, and prompt library | End users |
+| `docs/MODEL_EFFORT_EVIDENCE.md` | Dated, test-specific model/effort observations and update rules | Test operators and maintainers |
+| `docs/` | Product, research, release, security, and evidence documentation | All readers |
 | `.github/workflows/` | CI and release workflow definitions | Maintainers |
 | `.github/copilot-instructions.md`, `AGENTS.md` | Guardrails for AI coding agents | AI coding agents and maintainers |
 | `AMENDMENT_REGISTER_*.md`, `OWNER_DECISIONS.md` | Version-specific changes and maintainer decisions | Maintainers and auditors |

@@ -45,3 +45,8 @@ v1.2.1-rc.1 remains a release candidate. The repository remains private. There i
 - R0 translates exact candidate decisions into plain language with scoped evidence and no absolute safety claims.
 - When a requested candidate is not actionable, the skill checks the current inventory and performs one bounded supplemental replacement pass using available search tools. It recommends only an alternative that passed the same gate.
 - The user does not repeat the search; no installation or connection is ever automated.
+
+
+## User guidance
+
+User onboarding, model/effort selection, and prompt starters are maintained in [USER_GUIDE.md](USER_GUIDE.md). Formal model/effort observations are recorded separately in [MODEL_EFFORT_EVIDENCE.md](MODEL_EFFORT_EVIDENCE.md). These documents do not alter the canonical security rubric, output schema, or platform release status.

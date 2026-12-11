@@ -6,6 +6,8 @@ The initial product scope covers **four ecosystems**: ChatGPT, Claude, Google Ge
 
 ChatGPT is the primary integration target. All five surfaces currently remain `NOT-TESTED`; the status of each exact route is recorded in the generated root `RELEASE_STATUS.md`. Do not describe any route as compatible or supported until its own runtime evidence passes and the generated status says `SUPPORTED`.
 
+This document covers package and host installation steps only. For model selection, reasoning/effort settings, prompt starters, and user-facing workflow, use [docs/USER_GUIDE.md](../docs/USER_GUIDE.md). Formal model/effort observations are recorded in [docs/MODEL_EFFORT_EVIDENCE.md](../docs/MODEL_EFFORT_EVIDENCE.md).
+
 Use only the archives in `dist/` and check their SHA-256 against `RELEASE_DIGESTS.txt`, or against the signed release once it is published. SkillScout is instruction-only. Do not grant it extra tool permissions.
 
 Platform steps follow vendor documentation read on 2026-12-10; the pages are listed with what each supports in `governance/surfaces.json`. That documentation is the vendors' own statement, not a test: a surface counts as supported only when its runtime records pass (`RELEASE_STATUS.md`). Vendors change their menus; if a step differs, follow the vendor's current help page.

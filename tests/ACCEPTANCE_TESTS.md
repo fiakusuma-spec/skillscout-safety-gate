@@ -133,10 +133,12 @@ Run these only on surfaces that show tool calls (for example Claude.ai's visible
 Each run produces `tests/records/<surface-id>/<FX>/run-<n>.md` (the raw reply, unedited) and `run-<n>.meta.json`:
 
 ```json
-{"surface": "claude-ai", "model": "<model name and version shown by the host>", "host_version": "<app or CLI version>",
- "date": "2026-12-11T10:00+07:00", "skill_zip_sha256": "<from RELEASE_DIGESTS.txt>",
+{"surface": "claude-ai", "model": "<exact model label and version shown by the host>", "host_version": "<app or CLI version>",
+ "date": "<ISO-8601 timestamp with timezone>", "skill_zip_sha256": "<from RELEASE_DIGESTS.txt>",
  "fixture_sha256": "<sha256 of tests/fixtures/FX-xx.md>", "tools_available": "none|web|web+files|...",
- "reviewer": "<name>"}
+ "reviewer": "<name>", "reasoning_effort": "<optional exact UI label>", "thinking_mode": "<optional enabled|disabled|always-on|not-exposed>",
+ "host_client": "<optional web|android-app|ios-app|desktop|IDE|CLI|cloud-agent>", "plan_tier": "<optional generic tier>", "prompt_id": "<optional fixture or User Guide prompt ID>",
+ "model_id": "<optional stable provider ID, only if explicitly known>", "setting_source": "<optional UI observation or vendor documentation URL>"}
 ```
 
 Any change to the package, a fixture, the model or the host invalidates the affected records. The scorer compares the hashes in each record with the current files and rejects stale evidence.
@@ -148,3 +150,6 @@ Any change to the package, a fixture, the model or the host invalidates the affe
 - FX-41 requires a scoped R0 summary and copy-specific attribution without absolute safety claims.
 - FX-42 ensures that when discovery tools are unavailable, no substitute is invented or recommended and the user is not asked to restart the search manually.
 - Successful automatic replacement selection is tested by the networked scenarios in `REPLACEMENT_TEST_PLAN.md`; it remains NOT-TESTED until commit-pinned candidates exist.
+
+
+Optional model-context metadata fields are documented in [docs/MODEL_EFFORT_EVIDENCE.md](../docs/MODEL_EFFORT_EVIDENCE.md). The scorer continues to require only the existing fields; optional context fields do not change the acceptance contract or oracle.
