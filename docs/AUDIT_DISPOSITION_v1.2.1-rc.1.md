@@ -25,7 +25,6 @@
 | Candidate no-operation boundary | Retained in SKILL, rubric, output schema and adapter |
 | R0/R9 consistency | Scorer requires R0 and verifies each candidate ID and recommendation appear in the summary |
 | Candidate-specific R7 | Each R3 candidate gets a separate R7 block; non-actionable candidate blocks reject commands, operational links and configuration even when a replacement is actionable |
-| Candidate-specific R7 | Each R3 candidate gets a separate R7 block; non-actionable candidate blocks reject commands, operational links and configuration even when a replacement is actionable |
 | Automatic replacement | Same-run bounded workflow documented; offline no-tools fallback covered by FX-42; successful networked selection remains NOT-TESTED |
 
 ## Local verification results
@@ -47,6 +46,8 @@
 | Release status generator/check | RELEASE-CANDIDATE; file current |
 
 ## Not established by this audit
+
+The initial product scope is four ecosystems: ChatGPT, Claude, Google Gemini, and GitHub Copilot. Five host-surface IDs are tracked because ChatGPT has distinct Skills and Custom GPT routes.
 
 - No runtime tests were run on Claude, Gemini, ChatGPT Skills, ChatGPT Custom GPT or GitHub Copilot.
 - Positive networked automatic replacement selection has not been tested.
