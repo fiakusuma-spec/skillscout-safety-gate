@@ -3,7 +3,6 @@
 **A security-first skill finder and evaluation framework for AI tools, agent skills, MCP servers, plugins, and integrations.**
 
 ![Status: Release Candidate](https://img.shields.io/badge/status-release--candidate-orange)
-![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 SkillScout helps users discover AI tools that fit their needs, assess them through an evidence-labelled, non-compensatory security process, and receive a safer qualifying alternative when the original candidate is not actionable.
 
@@ -11,7 +10,9 @@ SkillScout helps users discover AI tools that fit their needs, assess them throu
 
 ## Release status
 
-**v1.2.1-rc.1 — RELEASE CANDIDATE; not a stable release.** This repository remains private during preparation. All five intended platform surfaces remain NOT-TESTED until version-specific runtime evidence is recorded. See [Release Status](docs/RELEASE_STATUS.md).
+**v1.2.1-rc.1 — RELEASE CANDIDATE; not a stable release.** This repository remains private during preparation. All five intended platform surfaces remain NOT-TESTED until version-specific runtime evidence is recorded. See [Release Status](RELEASE_STATUS.md).
+
+> **Repository synchronization note:** this branch currently contains the professional documentation, version records, diagrams, attribution metadata, and AI-agent guardrails. The complete runtime source, canonical rubric/schema, governance engine, tests, fixtures/oracles, adapters, workflow files, and canonical license text still need to be synchronized from the maintainer-approved RC.1 source package. See [Upload Status](docs/UPLOAD_STATUS.md). Do not run Copilot implementation audits until that synchronization is complete.
 
 ## Why this project exists
 
@@ -67,41 +68,24 @@ SkillScout is an **instruction-only evaluation aid**, not an antivirus, malware 
 - R0 explains the result; it cannot soften or override R9.
 - A replacement cannot inherit clearance or operational steps from the rejected original.
 
-## Repository map
+## Repository documentation
 
-| Path | Purpose |
-|---|---|
-| `skillscout-safety-gate/` | Runtime skill and references |
-| `adapters/` | Platform-specific packaging guidance |
-| `governance/` | Reference engine, validators, scorer, fixtures, and release gate |
-| `tests/fixtures/`, `tests/oracles/` | Synthetic test inputs and expected structured outputs |
-| `tests/records/`, `tests/shadow-runs/` | Runtime record format and authoring-time shadow-run evidence |
-| `docs/` | Product, architecture, security, research, release, and maintenance documentation |
-| `.github/`, `AGENTS.md` | CI and AI-agent guardrails |
-
-See [Repository Map](docs/REPOSITORY_MAP.md).
-
-## Verification
-
-The local governance command sequence is documented below. Run it from the complete source repository with Python 3.9+.
-
-```bash
-python3 -I governance/build_release.py --verify
-python3 -I governance/build_release.py
-python3 -I governance/validate_package.py .
-python3 -I governance/check_engine.py .
-python3 -I governance/mutation_test.py .
-python3 -I governance/fixture_source.py . --check
-python3 -I governance/release_gate.py --check
-python3 -I governance/score_runtime.py selftest
-```
-
-Local governance PASS is not platform runtime evidence, malware scanning, or independent certification.
+- [Project Overview](docs/PROJECT_OVERVIEW.md)
+- [Product DNA](docs/PRODUCT_DNA.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Decision Model](docs/DECISION_MODEL.md)
+- [Security and Trust Model](docs/SECURITY_AND_TRUST_MODEL.md)
+- [Automatic Replacement](docs/AUTOMATIC_REPLACEMENT.md)
+- [Testing and Evidence](docs/TESTING_AND_EVIDENCE.md)
+- [Research Contribution](docs/RESEARCH_CONTRIBUTION.md)
+- [Maintainer Workflow](docs/MAINTAINER_WORKFLOW.md)
+- [Repository Map](docs/REPOSITORY_MAP.md)
+- [Upload Status](docs/UPLOAD_STATUS.md)
 
 ## Maintainer and authorship
 
 **Author and maintainer:** Fia Dhatul Prima Kusuma, S.H., M.H.  
 **ORCID:** 0009-0004-9627-7027  
-**License:** Apache-2.0
+**Selected project license:** Apache-2.0 (canonical license file is part of the pending source synchronization).
 
 The maintainer is responsible for the Product DNA, evaluation framework, security rubric, decision model, test design, documentation, and release decisions. AI tools may assist with drafting, implementation, and audit; they do not replace maintainer authorship or approval.
