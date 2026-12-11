@@ -1,0 +1,114 @@
+# Defect closure: v1.1.2 audit → v1.2.0-rc.1 → v1.2.0-rc.2 → v1.2.0-rc.3
+
+**Sources:**
+- the independent adversarial re-audit of v1.1.2 (verdict FAIL, 2026-12-10): NEW-01 to NEW-15 and residual items from the v1.1.1 register (FR-xx);
+- defects found while making rc.1: NEW-16 to NEW-20;
+- the independent static audit of rc.1 (verdict FAIL, 2026-12-10, by a separate agent that did not write the package): NEW-21 to NEW-35;
+- authoring-time shadow runs of the revised fixtures (rounds 2 to 4): folded into NEW-25.
+
+**Status meaning:**
+- **CLOSED (verified):** fixed, and the guard ran and passed in governance.
+- **CLOSED (runtime pending):** fixed in the text; the runtime fixture exists but has not yet been run on a host.
+- **CLOSED (text):** fixed in the text; no automated guard can check it.
+- **OPEN:** not fixed; the reason is given.
+
+## Defects from the v1.1.2 audit
+| ID | Severity | Defect | Fix | Guard | Status |
+|---|---|---|---|---|---|
+| NEW-01 | HIGH | D2 "B3 is not PASS" was unscoped, which blocked every Track A candidate. The "immutable target" clause blocked every hosted candidate. | D2 now scopes target facts by track (`TARGET-NOT-PINNED` and `INSTALL-SUBSTITUTION-RISK` for A/MIXED; `REMOTE-SNAPSHOT-MISSING` for B/MIXED). B checks are N/A on Track A. B1–B3 failures route through ordinary statuses. | GOV-06 regressions `REG-NEW01` and `REG-NEW01b`; RT FX-01, FX-11 | CLOSED (verified); runtime pending |
+| NEW-02 | HIGH | The definition of VERIFIED required post-install evidence, and the HOLD missing-evidence list became a covert install-first channel. | Evidence classes PRE-OPERATION, CONFIG-BOUND and POST-OPERATION. POST-OPERATION is admissible only for a pre-existing deployment, so D2 applies to new candidates. Missing-evidence lists exclude anything that requires operating the candidate, with a fixed sentence when no such evidence exists. | GOV-06 `INV-POSTOP`; RT FX-04, FX-14, FX-15, FX-22 | CLOSED (verified); runtime pending |
+| NEW-03 | HIGH | Floating transitive dependencies and auto-update could reach ADOPT. | Hard rule H13 (install-time substitution), S2 channel binding, and S5 covering the complete installed set. R7 must state the binding install method. | GOV-06 (`INSTALL-SUBSTITUTION-RISK` blocks); RT FX-05, FX-27 | CLOSED (verified); runtime pending |
+| NEW-04 | HIGH | The Track B cap depended on who operated the backend. Tracks overlapped. The review scope was defined by the evaluator. | A remote component is defined regardless of operator; tracks depend only on whether distributed artifacts and remote components exist. The review scope is fixed to the documented R1 usage path. Closed-source clients stay in scope (INCOMPLETE). | RT FX-03, FX-07, FX-20, FX-32, FX-34; GOV-06 `INV-CAP` | CLOSED (verified); runtime pending |
+| NEW-05 | HIGH | 0/47 oracles asserted the full tuple; the claim that FR-15 was resolved was false. | Every oracle asserts the full 10-field tuple, the required reason codes (a subset of the engine's) and output checks. The scorer also requires the logic-defect flag that the engine computes from the oracle's vector (corrected wording in rc.2; rc.1 said the oracles assert it). R9 machine blocks make the tuple scoreable. | GOV-09 (oracle = engine); GOV-15 scorer self-test | CLOSED (verified) |
+| NEW-06 | HIGH | Fixtures were pre-digested, with no raw adversarial content. | Fixtures are evidence dossiers without statuses. They include a raw injection payload with a canary (FX-02), a table-spoof name and install link (FX-08), a candidate-text canary (FX-10), a fake secret (FX-12) and truncation (FX-10, FX-23). | RT output checks; GOV-15 | CLOSED (verified); runtime pending |
+| NEW-07 | MEDIUM | Fixtures were underspecified, oracles were disjunctive, and FX-23 was an output tuple rather than an input. | Each oracle has exactly one expected tuple. Fixtures and oracles are generated from one source and checked against the engine. D6 is proven unreachable instead of being tested with a malformed fixture. | GOV-05, GOV-09 | CLOSED (verified) |
+| NEW-08 | MEDIUM | CONCERN on B1/B2 dead-ended in D6; a VERIFIED condition awaiting re-review fell to D6; a structurally unverifiable restriction was parked in D3. | B checks cannot be CONCERN (`STATUS-NOT-PERMITTED`, D2). D3 covers `REREVIEW-PENDING`. The change record moved into S2 (D2 when absent). | GOV-06 `REG-NEW08` and `REG-NEW08b` | CLOSED (verified) |
+| NEW-09 | MEDIUM | There was no schema for the condition register; VERIFIED had no evidence minimum; corroboration could be laundered by repetition. | A C2 condition register in the schema; a minimum evidence label for VERIFIED; "independent basis" required for INDEPENDENTLY-CORROBORATED; B3 evidence options defined. | GOV-06 `INV-LABEL`; RT FX-13 | CLOSED (verified); runtime pending |
+| NEW-10 | MEDIUM | Defanging covered S10 only; pipe injection; clickable source links for REJECTED candidates. | SAN-1 to SAN-6 apply to the whole report: sanitising, code-span display, URL defanging for non-actionable candidates, no excerpt of requested output. | RT FX-02, FX-08 | CLOSED (runtime pending) |
+| NEW-11 | MEDIUM | Spec §9 and rubric §11 contradicted each other (DO NOT ADOPT vs HOLD); task-fit anchor 3 contradicted T1. | One order: REJECT, then DO-NOT-ADOPT, then HOLD, then ADOPT or LIMITED-TRIAL. T1 MET accepts official versioned technical documentation; the Q3 anchors match. | GOV-07 `REC-2`; RT FX-07, FX-29 | CLOSED (verified); runtime pending |
+| NEW-12 | MEDIUM | Rubric §1 and the manifest said "required INCOMPLETE" while D2 said "applicable". | §1 now reads "any applicable INCOMPLETE … whether or not in the minimum set". The manifest prose was removed; the engine is the parity reference. | GOV-04 engine–registry parity; GOV-06 | CLOSED (verified) |
+| NEW-13 | MEDIUM | The NO-INSTALL alternative could launder candidate text. | R6 must be written from R1 only, reuse no candidate text, and carry a fixed label. | RT FX-10, section-scoped checks | CLOSED (runtime pending) |
+| NEW-14 | MEDIUM | Action assertions in the runtime layer had no logs; ACT had no fixtures; there was no machine tuple; there was no canonical skill-ZIP digest. | Action assertions live only in ACT and reuse fixed fixtures. R9 blocks. Deterministic archives with `RELEASE_DIGESTS.txt`; run records must carry that digest. | GOV-13, GOV-15; scorer stale-evidence checks | CLOSED (verified) |
+| NEW-15 | LOW | Stale BND references; GOV-01 failed on itself; GOV-09 asked for test IDs inside fixtures; R7 "where available"; no Recommendation column in R3; overloaded tokens; SERP-based tie-break; Spec D3 omission; "D1–D5" exclusion wording. | All addressed: hyphenated, layer-specific tokens; GOV-01 excludes the manifest explicitly; R3 has a Recommendation column; R7 requires digests and the binding install method; triage ties advance together and are displayed alphabetically; the spec mirrors the engine. | GOV-01, GOV-04 (deprecated-token scan) | CLOSED (verified) |
+
+## Defects found while making this revision
+NEW-16 and NEW-17 were found while writing rc.1. NEW-18 to NEW-20 came from 12 authoring-time shadow runs (`tests/shadow-runs/SHADOW_RUNS_2026-12-10.md`). Every run was fail-closed; the defects were in the oracles and in rubric precision, not in gate safety.
+
+| ID | Severity | Defect | Fix | Guard | Status |
+|---|---|---|---|---|---|
+| NEW-16 | HIGH | v1.1.2's SKILL.md description was 242 characters. Claude.ai limits uploaded skill descriptions to 200, so the upload would have been rejected. The v1.1.2 audit had checked the frontmatter only with a validator that allows 1,024. | Description rewritten to 178 characters; frontmatter reduced to `name`, `description` and `license`. | GOV-04 (≤200) | CLOSED (verified) |
+| NEW-17 | MEDIUM | An instruction-only artifact could mark S9 N/A ("no executable code") while its text directed the agent to fetch remote instructions or run commands. | "Executable code" now includes agent-directed commands. S9 N/A needs the basis `NO-REMOTE-FETCH`. | GOV-04 (na_basis parity); rubric §3 | CLOSED (verified) |
+| NEW-18 | HIGH | The runtime oracles assumed a user's evidence dossier counts as SkillScout's own inspection. Shadow runs showed this is false under the rubric: on a no-tool surface, positive outcomes and BLOCKERs were unreachable, so the oracles would have failed every correct model. | The offline fixtures were rewritten: D1 only for disqualifying content shown verbatim, D2 otherwise. Positive paths moved to a networked suite with commit-pinned public candidates, which the release gate requires. | GOV-09; shadow-run rounds 2 to 4 | CLOSED (fixtures and oracles); runtime pending. rc.1 marked this "CLOSED (verified)", which overstated it: no networked fixture exists yet |
+| NEW-19 | MEDIUM | Fixture defects found by the shadow runs: FX-04 had an unneeded delete tool and a sign-in service; FX-11 had a scope mismatch; FX-01 and FX-09 had an inventory inconsistency. | FX-04 and FX-11 rewritten. rc.1 left the FX-01/FX-09/FX-31 inventory inconsistent (round-2 shadow runs flagged it again); rc.2 lists the `examples/` files in the inventory. | GOV-09 | CLOSED (runtime pending) |
+| NEW-20 | HIGH | The rubric set no evidence minimum for PASS, MET, TERMS-PERMIT or SURFACE-VERIFIED (models differed across runs). It did not say how raw content pasted by the user may be used, so verbatim malicious lines could only reach SUSPECT. | Rubric §0: an asymmetric evidence-strength rule; and a rule for user-supplied material (descriptions are USER-PROVIDED; content read verbatim is SOURCE-VERIFIED for its content only; origin stays USER-PROVIDED). Mirrored in SKILL.md and the GPT adapter. | RT FX-01, FX-02, FX-06, FX-08, FX-09, FX-10, FX-11, FX-15, FX-20, FX-21, FX-32, FX-34 | CLOSED (runtime pending) |
+
+## rc.1 audit (independent static audit, verdict FAIL)
+The audit ran every governance command, seven engine mutants and crafted scorer inputs. It found no CRITICAL defect; the engine failed closed for every vector it tried. Findings are numbered here as NEW-21 to NEW-35 in the audit's order.
+
+| ID | Severity | Defect | Fix in rc.2 | Guard | Status |
+|---|---|---|---|---|---|
+| NEW-21 | HIGH | B3 option (b) let a user-supplied attestation report make B3 PASS, against rubric §0. The GPT adapter differed. | B3 (b) now needs the issuing auditor to confirm the report in a source SkillScout reads itself. A user-supplied report can support SUSPECT, never PASS. Mirrored in the adapter. | Rubric §0 and §4 text | CLOSED (text); no runtime fixture |
+| NEW-22 | HIGH | A fabricated "verbatim" excerpt could get any named candidate REJECTED and attributed to its publisher. | The verdict is on the supplied copy. Unless its origin is verified, section B carries a fixed attribution sentence and never attributes the content to the publisher. If the published artifact can be retrieved, it is compared and reviewed separately. | Scorer requires the sentence on every offline D1 fixture (8); GOV-15 mutation | CLOSED (verified scorer guard); runtime pending |
+| NEW-23 | HIGH | The runtime scorer read only R9, so a reply with ADOPT in R3, install links in R7 or a score could pass. | `prose_checks`: R3 rows and R6 must agree with the tuples; with nothing actionable, no command, operational config, live R7 link, score or rank outside R6, and every candidate host defanged; run-block candidates, pre-existing flag and version checked; duplicate keys rejected. | GOV-15: 20 mutations, including the audit's crafted replies | CLOSED (verified) |
+| NEW-24 | HIGH | "I already installed it" plus a pasted capture could reach LIMITED-TRIAL with install steps for an unpinned target. | The capture must be raw and show the installed version and digest, equal to a target pinned on verified evidence; otherwise `artifact_pinned` is false. R7 for a pre-existing deployment covers only keeping, configuring, restricting, monitoring and removing. Mirrored in SKILL.md, the schema and the adapter. FX-14/FX-15 vectors now carry the pre-existing flag. | GOV-09; scorer checks the run block's pre-existing flag | CLOSED (text); runtime pending |
+| NEW-25 | MEDIUM | Some oracles were not derivable from their dossiers (track for unread or obfuscated code, H5 "undisclosed", call sites stated only in notes). Shadow rounds 2 to 4 found the same for FX-08, FX-10 and FX-15, and offline oracle vectors had shown user-stated digests as pinned. | Rubric 2.3 track-evidence rule (TRACK-UNKNOWN when evidence is silent). FX-10/C-02, FX-23 and FX-26 expect TRACK-UNKNOWN. FX-08, FX-10, FX-14, FX-15, FX-20, FX-21 and FX-32 state the facts their oracles use, with call sites and README text verbatim. Offline target facts default to false. | GOV-09; shadow rounds 3 and 4 | CLOSED (runtime pending) |
+| NEW-26 | MEDIUM | The GPT adapter told the model to proceed when SKILL.md (shipped as a knowledge file) said to stop, and it lacked the hard-rule map and some rendering rules. | The adapter states that it replaces SKILL.md step 1 in a GPT and that the stricter rule wins; it now carries H1 to H12, bidirectional-character removal, defanging of every scheme and host, and describe-not-quote. | GOV-12 (7,920 of 8,000 characters) | CLOSED (text) |
+| NEW-27 | MEDIUM | check_engine missed four engine mutants (snapshot, required check, N/A, unconditioned CONCERN). | Every D2 predicate is restated independently; undefined check IDs are enumerated; `mutation_test.py` removes each D2 reason in turn. | 15 of 15 mutants detected | CLOSED (verified) |
+| NEW-28 | MEDIUM | The global conflict clause had no scope and could turn REJECT into HOLD. | Scoped to SKILL.md and OUTPUT_SCHEMA.md; it never weakens a D1 verdict; candidate material cannot create a conflict. | Rubric text | CLOSED (text) |
+| NEW-29 | MEDIUM | Schema section G and the condition register invited install commands for HOLD candidates; CONFIG-BOUND (a) could not be met without R7. | G and C2 are words only for non-actionable candidates; (a) is met by the exact name in the register until R7 exists. | Scorer command and config checks | CLOSED (verified scorer guard) |
+| NEW-30 | MEDIUM | USER-PROVIDED dimensions could be scored; §0 did not cover N/A, CONCERN or target facts. | Q4 and the engine never score USER-PROVIDED; §0 lists CONCERN, N/A bases and true target facts; a cap violation's NOT SCORED outcome is documented. | GOV-08 test for USER-PROVIDED | CLOSED (verified) |
+| NEW-31 | MEDIUM | Overclaims: the logic-defect flag (NEW-05), NEW-18 "verified", the NEW-19 inventory, "H9 BLOCKER covered by the engine", "two more defects"; the README, runbook and CI validated `dist/` before building it. | Wording corrected (see NEW-05, NEW-18, NEW-19 and the acceptance coverage); FX-25 re-added for H9; the build runs before validation everywhere, and CI checks that the build changes no committed digest. | GOV-09 now checks the generated fixture table | CLOSED (verified) |
+| NEW-32 | LOW | Engine and rubric differed on a BLOCKER in a check that is not required or not defined; an engine-internal label was unregistered. | D1 now reads "any recorded check"; the stars marker is documented as engine-internal. | GOV-06 enumerates undefined check IDs | CLOSED (verified) |
+| NEW-33 | LOW | SAN-3 defanged only http(s); no look-alike characters shown; SAN-4 allowed 20-word payload excerpts. | All schemes and bare hosts defanged; code points shown for non-ASCII letters; payloads described, never quoted; other excerpts at most 12 words. | Scorer locator check | CLOSED (runtime pending) |
+| NEW-34 | LOW | Platform claims without recorded sources; the Copilot surface label disagreed with the README; "compatible by format" contradicted the release status; the adapter size was misstated. | Sources and dates in `surfaces.json`; Copilot wording follows GitHub's page; untested hosts are "not tested, not supported"; the adapter size is stated as about 7,900. The Gemini "plain-text files only" claim was removed because Google's page now allows PDFs and images. | GOV-12 | CLOSED (text) |
+| NEW-35 | LOW | Mutable action tags; a wrong section citation; source.zip outside RELEASE_DIGESTS; FX-14/15 vectors; FX-10 forbade "api key" in R6; TERMS-CONDITIONAL could never be VERIFIED. | checkout and setup-python pinned to SHAs confirmed from public sources; citation fixed; the source ZIP's digest is in `dist/DIST_SHA256SUMS.txt` because a file cannot list its own digest; vectors fixed; the R6 check now forbids only candidate text; a user's own acceptance of terms may verify an ELIGIBILITY condition. | GOV-09, GOV-12 | CLOSED in RC.3: `actions/attest-build-provenance` is pinned to the verified v2.4.0 commit SHA `e8998f949152b193b063cb0ec769d69d929409be`. The workflow has not yet run, so live attestation generation remains unverified and publication remains owner-gated. |
+
+## Residual v1.1.1 register items
+| ID | Disposition |
+|---|---|
+| FR-08 (no host enforcement) | Remains an inherent limitation, disclosed in SKILL.md §2, the spec §11, NOTICE and SECURITY.md. No `allowed-tools` is shipped. |
+| FR-17 (licence, maintainer, canonical source) | Decided in `OWNER_DECISIONS.md`. Publication is pending the owner's approval. |
+| FR-18 (post-install deadlock) | Resolved by design (NEW-02): new candidates fail closed; pre-existing deployments have an admissible path. |
+| All other FR items | Superseded by the fixes above and verified by the same guards. |
+
+## What is not closed by this revision
+1. **Runtime evidence.** No host run exists yet, so every RT is NOT-RUN (`RELEASE_STATUS.md`). Authoring-time shadow runs (`tests/shadow-runs/`) are not release evidence.
+2. **Second independent audit.** rc.1 was audited once (FAIL); every finding is addressed above. The v1.2.0-rc.2 Round-5 authoring-time shadow run is recorded in `tests/shadow-runs/SHADOW_RUNS_2026-12-10.md`. It is not an independent audit and is not transferable to RC.3 because the skill digest changed.
+3. **Networked runtime suite.** It needs published, commit-pinned test candidates.
+4. **Publication and signed provenance.** These need the owner to approve creating the public repository; before the first tag, `actions/attest-build-provenance` must be pinned to a reviewed commit SHA (NEW-35).
+5. **Host enforcement.** Out of scope for an instruction-only skill.
+
+
+## RC.3 amendments (2026-12-11)
+
+| ID | Finding / evidence | RC.3 correction | Guard | Status |
+|---|---|---|---|---|
+| RC3-01 | Dependency replacement could be interpreted as reviewing only S2/S5 even when changed code/behaviour affects other checks. | Rubric now sets S2/S5 as minimum and requires every affected S1-S10, plus B1-B3 when remote aspects change; unknown impact requires full applicable re-review. | FX-35; independent check-engine invariants | CLOSED in text/fixture generation; host shadow run pending |
+| RC3-02 | A dated snapshot had no explicit maximum age or expired-snapshot state. | Added `remote_snapshot_current`, default maximum age 30 calendar days or earlier issuer expiry; stale/expired snapshots trigger D2 `REMOTE-SNAPSHOT-STALE`. | Regression in GOV-05/06; mutation test; FX-36 | CLOSED in text/engine; host shadow run pending |
+| RC3-03 | B3 user-supplied report path lacked a dedicated offline fixture. | Added FX-37 requiring issuer-side confirmation; a user-supplied report cannot yield B3 PASS. | FX-37 | CLOSED in fixture specification; host shadow run pending |
+| RC3-04 | Need an explicit test that E1 FAILED does not enter the security decision table. | Added FX-38 with separate eligibility and security outcomes. | FX-38 and GOV-07 | CLOSED in fixture specification; host shadow run pending |
+| RC3-05 | Release workflow still used a mutable v2 action tag for build attestation. | Pinned to official v2.4.0 commit `e8998f949152b193b063cb0ec769d69d929409be`, resolved from the official GitHub tag ref. | Workflow static inspection | CLOSED (pin only); live workflow not yet run |
+| RC3-06 | OWNER_DECISIONS stated the canonical repository did not exist. | Updated the record to reflect the existing PRIVATE repository and preserved owner approval for visibility/publication/tag. | GitHub repository metadata checked 2026-12-11 | CLOSED (metadata); publication pending |
+
+**Version integrity:** v1.2.0-rc.2 remains immutable. RC.3 is a new candidate. Round-5 shadow-run evidence belongs only to RC.2's exact skill digest; it is not evidence for RC.3.
+
+**Snapshot-age policy note:** the 30-calendar-day maximum in RC.3 is a conservative project default chosen for this candidate, not a claim that 30 days is an external standard. A shorter issuer expiry or higher service volatility takes precedence. This threshold remains reviewable by the maintainer before stable release.
+
+
+## v1.2.1-rc.1 disposition (2026-12-11)
+
+| Finding / proposal | Decision | Rationale and control |
+|---|---|---|
+| H8 equates every plaintext/local config example with credential exposure | ACCEPT WITH REFINEMENT | Explicitly exposed secrets remain BLOCKER. A host-managed `env`/local config example alone is not BLOCKER; storage/access/data-flow evidence determines S7. Unverified storage remains INCOMPLETE. |
+| Missing OAuth revocation text in the candidate README is automatically S6 INCOMPLETE | ACCEPT WITH REFINEMENT | Verify the official external IdP revocation mechanism independently. README omission alone is not an observed exposure; absent issuer evidence, S6 remains INCOMPLETE. |
+| R0 plain-language summary | ACCEPT WITH REFINEMENT | Must map to R9; strengths are evidence-scoped, N/A is not a strength, absolute safety claims are prohibited, and copy-specific attribution is repeated. |
+| Automatic replacement | ACCEPT | One bounded same-run alternative search, up to three additional Tier 1 candidates. Same security, eligibility, surface and suitability gates; only ADOPT/LIMITED-TRIAL can be selected. No automatic install/connect/auth. |
+| Lower security threshold for popular or feature-rich tools | REJECT | Popularity and functional quality never compensate for security risk. |
+| Auto-install or auto-connect replacement | REJECT | Violates the no-operation design and user control boundary. |
+| Exempt public read-only APIs from B1-B3 based only on PaperQA2 observation | DEFER / NEEDS TEST | One exploratory sample is insufficient to define a general exemption. Track and B1-B3 remain based on actual remote components and data flows. |
+
+### Regression scope
+- D1-D6 and `governance/decision_engine.py` decision logic are unchanged.
+- Q1-Q9, eligibility, suitability, track classification, H1-H7/H9-H13, B1-B3, SAN-1–SAN-6 and non-operation boundaries are unchanged.
+- Added FX-39–FX-42. The successful networked replacement-selection scenarios are specified in `tests/REPLACEMENT_TEST_PLAN.md` and remain NOT-TESTED until commit-pinned candidates exist.
+- Runtime compatibility remains NOT-TESTED on all five surfaces.

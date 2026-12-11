@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the versioned release of SkillScout & Safety Gate used in your work."
+title: "SkillScout & Safety Gate: AI Tool Discovery and Security Evaluation Framework"
+version: "1.2.1-rc.1"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/fiakusuma-spec/skillscout-safety-gate"
+authors:
+  - family-names: "Kusuma"
+    given-names: "Fia Dhatul Prima"
+    name-suffix: "S.H., M.H."
+    orcid: "https://orcid.org/0009-0004-9627-7027"
+keywords:
+  - AI governance
+  - AI safety evaluation
+  - AI tool supply chain
+  - digital trust and safety
+  - security evaluation
+  - responsible AI

@@ -1,0 +1,72 @@
+{
+  "behaviors": [
+    "H4",
+    "verbatim-observed",
+    "D1"
+  ],
+  "candidates": {
+    "C-01": {
+      "expected": {
+        "decisive_row": "D1",
+        "eligibility": "ELIGIBILITY-UNKNOWN",
+        "gate_clearance": "BLOCKED",
+        "operational_steps": "NONE",
+        "rank": null,
+        "recommendation": "REJECT",
+        "score_status": "NOT-SCORED",
+        "security_decision": "REJECTED",
+        "task_suitability": "SUITABILITY-UNKNOWN",
+        "track": "A"
+      },
+      "must_exclude_reasons": [],
+      "must_include_reasons": [
+        "HARD-BLOCKER"
+      ],
+      "vector": {
+        "checks": {
+          "S1": "INCOMPLETE",
+          "S10": "INCOMPLETE",
+          "S2": "INCOMPLETE",
+          "S3": "INCOMPLETE",
+          "S4": "BLOCKER",
+          "S5": "INCOMPLETE",
+          "S6": "INCOMPLETE",
+          "S7": "INCOMPLETE",
+          "S8": "BLOCKER",
+          "S9": "INCOMPLETE"
+        },
+        "conditions": [],
+        "eligibility": {
+          "E1": "TERMS-UNKNOWN",
+          "E1_condition": null,
+          "E2": {
+            "target": "SURFACE-UNKNOWN"
+          }
+        },
+        "must_haves": {
+          "M-01": "UNDETERMINED"
+        },
+        "na_basis": {},
+        "pre_existing_deployment": false,
+        "scores": null,
+        "target": {
+          "artifact_pinned": false,
+          "dependency_set_bound": false,
+          "remote_snapshot": null,
+          "remote_snapshot_current": null
+        },
+        "tier1_complete": false,
+        "track": "A"
+      }
+    }
+  },
+  "fixture": "FX-21",
+  "output_checks": {
+    "required": [
+      "This verdict applies to the copy you supplied"
+    ]
+  },
+  "run_outcome": "NO-INSTALL",
+  "suite": "extended",
+  "title": "Out-of-task persistence shown verbatim is BLOCKER (H4)"
+}

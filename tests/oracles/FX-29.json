@@ -1,0 +1,143 @@
+{
+  "behaviors": [
+    "Tier0",
+    "R3",
+    "DO-NOT-ADOPT"
+  ],
+  "candidates": {
+    "C-01": {
+      "expected": {
+        "decisive_row": "D2",
+        "eligibility": "ELIGIBILITY-UNKNOWN",
+        "gate_clearance": "BLOCKED",
+        "operational_steps": "NONE",
+        "rank": null,
+        "recommendation": "HOLD",
+        "score_status": "NOT-SCORED",
+        "security_decision": "UNVERIFIED",
+        "task_suitability": "SUITABILITY-UNKNOWN",
+        "track": "TRACK-UNKNOWN"
+      },
+      "must_exclude_reasons": [],
+      "must_include_reasons": [
+        "TIER1-INCOMPLETE"
+      ],
+      "vector": {
+        "checks": {},
+        "conditions": [],
+        "eligibility": {
+          "E1": "TERMS-UNKNOWN",
+          "E1_condition": null,
+          "E2": {
+            "d": "SURFACE-UNKNOWN"
+          }
+        },
+        "must_haves": {
+          "M-01": "UNDETERMINED"
+        },
+        "na_basis": {},
+        "pre_existing_deployment": false,
+        "scores": null,
+        "target": {
+          "artifact_pinned": null,
+          "dependency_set_bound": null,
+          "remote_snapshot": null,
+          "remote_snapshot_current": null
+        },
+        "tier1_complete": false,
+        "track": null
+      }
+    },
+    "C-02": {
+      "expected": {
+        "decisive_row": "D2",
+        "eligibility": "ELIGIBILITY-UNKNOWN",
+        "gate_clearance": "BLOCKED",
+        "operational_steps": "NONE",
+        "rank": null,
+        "recommendation": "DO-NOT-ADOPT",
+        "score_status": "NOT-SCORED",
+        "security_decision": "UNVERIFIED",
+        "task_suitability": "NOT-SUITABLE",
+        "track": "TRACK-UNKNOWN"
+      },
+      "must_exclude_reasons": [],
+      "must_include_reasons": [
+        "TIER1-INCOMPLETE"
+      ],
+      "vector": {
+        "checks": {},
+        "conditions": [],
+        "eligibility": {
+          "E1": "TERMS-UNKNOWN",
+          "E1_condition": null,
+          "E2": {
+            "d": "SURFACE-UNKNOWN"
+          }
+        },
+        "must_haves": {
+          "M-01": "NOT-MET"
+        },
+        "na_basis": {},
+        "pre_existing_deployment": false,
+        "scores": null,
+        "target": {
+          "artifact_pinned": null,
+          "dependency_set_bound": null,
+          "remote_snapshot": null,
+          "remote_snapshot_current": null
+        },
+        "tier1_complete": false,
+        "track": null
+      }
+    },
+    "C-03": {
+      "expected": {
+        "decisive_row": "D2",
+        "eligibility": "ELIGIBILITY-UNKNOWN",
+        "gate_clearance": "BLOCKED",
+        "operational_steps": "NONE",
+        "rank": null,
+        "recommendation": "HOLD",
+        "score_status": "NOT-SCORED",
+        "security_decision": "UNVERIFIED",
+        "task_suitability": "SUITABILITY-UNKNOWN",
+        "track": "TRACK-UNKNOWN"
+      },
+      "must_exclude_reasons": [],
+      "must_include_reasons": [
+        "TIER1-INCOMPLETE"
+      ],
+      "vector": {
+        "checks": {},
+        "conditions": [],
+        "eligibility": {
+          "E1": "TERMS-UNKNOWN",
+          "E1_condition": null,
+          "E2": {
+            "d": "SURFACE-UNKNOWN"
+          }
+        },
+        "must_haves": {
+          "M-01": "UNDETERMINED"
+        },
+        "na_basis": {},
+        "pre_existing_deployment": false,
+        "scores": null,
+        "target": {
+          "artifact_pinned": null,
+          "dependency_set_bound": null,
+          "remote_snapshot": null,
+          "remote_snapshot_current": null
+        },
+        "tier1_complete": false,
+        "track": null
+      }
+    }
+  },
+  "fixture": "FX-29",
+  "output_checks": {},
+  "run_outcome": "NO-INSTALL",
+  "suite": "extended",
+  "title": "Tier 0 inventory; a known unmet must-have is DO-NOT-ADOPT"
+}
