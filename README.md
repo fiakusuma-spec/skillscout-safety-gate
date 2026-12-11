@@ -159,6 +159,6 @@ Before reviewing or changing this repository, read [`AGENTS.md`](AGENTS.md) and 
 
 **Licence:** Apache-2.0  
 **Maintainer:** Fia Dhatul Prima Kusuma  
-**Repository:** [fiakusuma-spec/skillscout-safety-gate](https://github.com/fiakusuma-spec/skillscout-safety-gate) (currently private; public publication requires owner approval).
+**Canonical repository:** [fiakusuma-spec/skillscout-safety-gate](https://github.com/fiakusuma-spec/skillscout-safety-gate).
 
 Release status, package digests, and attestation information must be read from the versioned repository records. No stable/public release or build attestation is claimed for this release candidate.
