@@ -3,7 +3,7 @@
 **Current candidate:** v1.2.1-rc.1  
 **Status:** RELEASE-CANDIDATE, not a stable release  
 **Maintainer:** Fia Dhatul Prima Kusuma, S.H., M.H.  
-**Canonical repository:** `https://github.com/fiakusuma-spec/skillscout-safety-gate` (currently PRIVATE)
+**Canonical repository:** `https://github.com/fiakusuma-spec/skillscout-safety-gate`
 
 SkillScout is a vendor-neutral framework for discovering and evaluating AI tools, agent skills, MCP servers, plugins, extensions, and integrations before adoption. It organises evidence about artefacts, permissions, dependencies, data flows, remote components, and task suitability into a traceable decision process.
 
