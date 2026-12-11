@@ -1,28 +1,40 @@
-# Upload the prepared repository to GitHub (keep it private)
+# Repository Promotion and Public Publication
 
-This guide applies to the current private repository:
-`https://github.com/fiakusuma-spec/skillscout-safety-gate`
+## Current repository state
 
-## Before uploading
-- Confirm the repository visibility is still **Private**.
-- Download and retain the current repository snapshot as a backup.
-- The prepared source is `v1.2.1-rc.1` and remains **RELEASE-CANDIDATE**.
-- Do not create a tag, GitHub Release, package, public fork, or visibility change.
-- Do not upload generated `dist/` outputs. The repository workflow builds those when explicitly triggered by the maintainer's release process.
+- Canonical repository: `https://github.com/fiakusuma-spec/skillscout-safety-gate`.
+- Source import: **COMPLETED**; do not repeat the ZIP upload or source import.
+- Current product candidate: `v1.2.1-rc.1`, status `RELEASE-CANDIDATE`.
+- Initial product scope: four ecosystems (ChatGPT, Claude, Google Gemini, GitHub Copilot), represented by five host-surface IDs.
+- Repository visibility remains **PRIVATE** until the maintainer performs the explicit visibility change.
 
-## Upload using GitHub's web interface
-1. Download and extract `SkillScout_Repository_v1.2.1-rc.1_PRIVATE_READY_FOR_UPLOAD.zip` on your device.
-2. Open the private repository and choose **Add file → Upload files**.
-3. Select the extracted repository contents, not the outer ZIP. Preserve all folder paths, including `.github/` and `skillscout-safety-gate/`.
-4. If the mobile file picker cannot select folders or hidden files, stop. Do not upload a partial tree. Use a desktop browser or a Git-capable environment instead.
-5. Review the changed-file list. It should include the full repository tree, not only README and docs.
-6. Commit the upload to a new branch named `repository/bootstrap-v1.2.1-rc.1`, not directly to `main`, if GitHub offers branch selection in the upload flow. If the web UI only offers the default branch, stop and use a branch-capable workflow rather than overwriting `main`.
-7. Keep the repository private and do not create a release or tag.
+## Branch promotion workflow
 
-## After upload
-- Check that `AGENTS.md`, `.github/copilot-instructions.md`, `governance/`, `skillscout-safety-gate/`, and `tests/` are present.
-- Confirm `RELEASE_STATUS.md` still says RELEASE-CANDIDATE and all five platforms are NOT-TESTED.
-- Ask Copilot to perform the audit-only task on the bootstrap branch. Do not ask it to edit until the audit report has been reviewed.
+1. Keep reviewed implementation on a focused branch; do not overwrite `main` through a file-by-file upload.
+2. Open a pull request from the reviewed branch into `main`.
+3. Review the complete diff, repository-owned CI results, manifest coverage, package digests, and protected invariants in `AGENTS.md`.
+4. Merge only after the maintainer has reviewed and approved the pull request. Do not force-push or rewrite `main`.
+5. Confirm the resulting `main` tree contains the complete runtime skill, adapters, governance, tests, policy files, and documentation.
 
-## Important
-GitHub's web uploader does not treat a ZIP archive as a repository tree. Uploading the ZIP itself would leave the repository with one archive file and would not prepare the project for Copilot code review. Preserve the extracted directory structure.
+## Before changing repository visibility
+
+- Confirm `README.md` has working links to `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `CITATION.cff`, and `RELEASE_STATUS.md`.
+- Confirm the licence and copyright notices are accurate and third-party material has a compatible licence or is excluded.
+- Confirm no credentials, private audit attachments, personal data, temporary ZIPs, local caches, or generated `dist/` files are present.
+- Confirm `SECURITY.md` gives a private reporting route and that GitHub private vulnerability reporting is enabled or a maintainer contact route is documented.
+- Confirm the CI workflow passes on the exact commit intended for publication.
+- Keep `RELEASE_STATUS.md` honest: untested host routes remain `NOT-TESTED`.
+
+## Repository visibility is not a stable software release
+
+Changing the repository from private to public makes the source and its history publicly visible. It does **not** turn `v1.2.1-rc.1` into a stable release, prove platform compatibility, create a signed attestation, or publish a versioned GitHub Release.
+
+The maintainer alone performs the repository visibility change in GitHub Settings. After that change, update `governance/publication.json` to reflect the actual public state, regenerate `RELEASE_STATUS.md` using the documented release gate, refresh the file manifest, and verify the generated status. Do not claim publication metadata is complete until those steps pass.
+
+## Stable release boundary
+
+A stable tag and GitHub Release require a separate owner decision, complete release criteria, a successful tag-triggered workflow, reproducible package digests, and a recorded build attestation. Do not create the first tag or stable release as part of a repository visibility change.
+
+## Approval boundary
+
+The maintainer must explicitly approve the pull request merge, repository visibility change, first tag, and public/stable release. Routine documentation fixes and read-only checks may be performed on a focused branch without changing those owner-controlled states.
