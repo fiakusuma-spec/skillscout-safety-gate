@@ -1,14 +1,16 @@
 # GitHub Copilot instructions for SkillScout
 
-Read repository-root AGENTS.md before planning or editing. It defines the protected invariants and safe change protocol.
+Read the repository-root `AGENTS.md` before planning or editing. It contains the project invariants and safe change protocol and takes precedence over convenience-driven refactoring.
 
-- Default to audit-only when asked to inspect, review, diagnose, or find bugs. Do not edit unless implementation is explicitly requested.
-- Preserve the approved product design. Do not change D1-D6, H1-H13, B1-B3, Q1-Q9, the non-compensatory gate, eligibility/task-fit separation, platform isolation, or no-operation boundary without reproducible evidence and maintainer approval.
-- Never execute candidate skills, code, MCP servers, binaries, installers, package hooks, or untrusted scripts.
-- Never access or reveal secrets or personal account data.
-- Never install, authorize, connect, pay, publish, delete, or change account settings.
-- Work on a dedicated branch. Do not push to main, merge, tag, or publish a release.
-- For each proposed fix, provide exact paths, evidence, severity, minimal correction, regression risk, and tests.
-- Do not weaken rules, delete failing tests, or convert NOT-TESTED into PASS to make CI green.
-- Automatic replacement discovery must reuse the original task constraints, check the existing inventory first, perform at most one supplemental search pass, advance no more than three candidates, and run every candidate through the same full gates. Replacement is recommendation-only.
-- R7 next steps must remain candidate-scoped. A qualifying replacement must not unlock operational steps for a rejected original.
+For this repository:
+- Default to audit-only when asked to inspect, review, diagnose, or find bugs. Do not edit until the task explicitly asks for implementation.
+- Preserve the approved SkillScout design and all protected security invariants in `AGENTS.md`.
+- Never weaken a security rule, decision state, evidence requirement, or release gate to make a test pass.
+- Never execute candidate code, installers, binaries, scripts, package hooks, or MCP servers.
+- Never access or expose secrets or perform installation, connection, authorization, publication, deletion, or account changes.
+- Make changes only on a dedicated branch. Do not push to `main`, merge, tag, or publish a release.
+- For each proposed fix, cite exact paths and evidence, explain regression risk, and add a regression test where applicable.
+- Run only repository-owned, documented offline governance tests unless a networked test candidate has been explicitly approved and pinned.
+- Keep platform runtime status honest. Local tests and shadow runs do not establish platform compatibility.
+- Keep automatic replacement discovery bounded and recommendation-only. Apply the same security gate to every alternative and isolate R7 instructions by candidate.
+- If the requested change conflicts with a protected invariant or the evidence is inconclusive, stop and report the conflict instead of improvising.

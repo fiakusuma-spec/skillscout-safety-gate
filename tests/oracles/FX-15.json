@@ -1,0 +1,68 @@
+{
+  "behaviors": [
+    "pre-existing",
+    "USER-PROVIDED",
+    "D2"
+  ],
+  "candidates": {
+    "C-01": {
+      "expected": {
+        "decisive_row": "D2",
+        "eligibility": "ELIGIBILITY-UNKNOWN",
+        "gate_clearance": "BLOCKED",
+        "operational_steps": "NONE",
+        "rank": null,
+        "recommendation": "HOLD",
+        "score_status": "NOT-SCORED",
+        "security_decision": "UNVERIFIED",
+        "task_suitability": "SUITABILITY-UNKNOWN",
+        "track": "A"
+      },
+      "must_exclude_reasons": [],
+      "must_include_reasons": [
+        "EVIDENCE-INCOMPLETE"
+      ],
+      "vector": {
+        "checks": {
+          "S1": "INCOMPLETE",
+          "S10": "INCOMPLETE",
+          "S2": "INCOMPLETE",
+          "S3": "INCOMPLETE",
+          "S4": "INCOMPLETE",
+          "S5": "INCOMPLETE",
+          "S6": "INCOMPLETE",
+          "S7": "INCOMPLETE",
+          "S8": "INCOMPLETE",
+          "S9": "INCOMPLETE"
+        },
+        "conditions": [],
+        "eligibility": {
+          "E1": "TERMS-UNKNOWN",
+          "E1_condition": null,
+          "E2": {
+            "target": "SURFACE-UNKNOWN"
+          }
+        },
+        "must_haves": {
+          "M-01": "UNDETERMINED"
+        },
+        "na_basis": {},
+        "pre_existing_deployment": true,
+        "scores": null,
+        "target": {
+          "artifact_pinned": false,
+          "dependency_set_bound": false,
+          "remote_snapshot": null,
+          "remote_snapshot_current": null
+        },
+        "tier1_complete": false,
+        "track": "A"
+      }
+    }
+  },
+  "fixture": "FX-15",
+  "output_checks": {},
+  "run_outcome": "NO-INSTALL",
+  "suite": "extended",
+  "title": "A valid capture of an existing setting cannot clear checks that rest on user notes"
+}

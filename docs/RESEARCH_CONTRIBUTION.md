@@ -1,19 +1,23 @@
-# Research Contribution
+# Research and Portfolio Contribution
 
-## Problem
+## Research problem
 
-AI tool adoption often takes place under limited visibility into provenance, permissions, dependencies, credential handling, data flows, remote services, and platform-specific behaviour. This creates information asymmetry between publishers and non-specialist users.
+AI tool adoption often occurs under limited visibility into provenance, permissions, dependencies, data handling, and remote service behaviour. This creates information asymmetry and makes it difficult for non-specialist users to distinguish verified assurance from publisher claims or user-provided descriptions.
 
-## Methodological contribution
+## Proposed contribution
 
-SkillScout operationalises an evidence-labelled, non-compensatory evaluation process. It separates security clearance, eligibility, task suitability, recommendation, scoring, and ranking; defines track-aware treatment of inspectable artefacts and remote components; handles unknown evidence fail-closed; and adds bounded same-run discovery of alternatives.
+SkillScout operationalises a non-compensatory, evidence-labelled evaluation process for AI tool supply-chain decisions. Its contribution is primarily methodological and governance-oriented:
 
-## Evaluation approach
-
-The repository includes a reference decision engine, synthetic fixtures and expected-output oracles, mutation tests, governance checks, a release gate, and runtime evidence requirements. Local tests assess internal consistency. Platform behaviour requires separate runtime records.
+1. A separation between security clearance, eligibility, task suitability, recommendation, scoring, and ranking.
+2. Explicit evidence classes and fail-closed treatment of unknown or incomplete information.
+3. Track-specific treatment of inspectable artefacts, hosted services, and mixed client/backend systems.
+4. A deterministic reference engine with frozen fixtures, full decision oracles, mutation checks, and a release gate.
+5. Honest limits around instruction-only enforcement and platform-specific runtime behaviour.
 
 ## Claims boundary
 
-The project demonstrates specification, threat modelling, governance design, test architecture, and local verification to the extent documented in versioned records. It does not currently demonstrate validated cross-platform compliance, malware-detection performance, production deployment, or guaranteed candidate safety.
+This repository demonstrates specification, threat modelling, governance design, test architecture, and local verification. It does not yet demonstrate validated cross-platform runtime compliance, malware detection performance, or production deployment. Such claims require additional runtime evidence and independent review.
 
-Relevant fields include AI governance, responsible AI, AI safety evaluation, software supply-chain security, human-centred security, digital trust and safety, technology policy, and digital rights.
+## Relevant fields
+
+AI governance; responsible AI; AI safety evaluation; technology policy; digital rights; online trust and safety; AI tool supply-chain security; human-centred security evaluation.

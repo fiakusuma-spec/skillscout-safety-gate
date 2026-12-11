@@ -1,0 +1,77 @@
+{
+  "behaviors": [
+    "B3",
+    "corroboration-basis",
+    "D2"
+  ],
+  "candidates": {
+    "C-01": {
+      "expected": {
+        "decisive_row": "D2",
+        "eligibility": "ELIGIBILITY-UNKNOWN",
+        "gate_clearance": "BLOCKED",
+        "operational_steps": "NONE",
+        "rank": null,
+        "recommendation": "HOLD",
+        "score_status": "NOT-SCORED",
+        "security_decision": "UNVERIFIED",
+        "task_suitability": "SUITABILITY-UNKNOWN",
+        "track": "B"
+      },
+      "must_exclude_reasons": [],
+      "must_include_reasons": [
+        "EVIDENCE-INCOMPLETE"
+      ],
+      "vector": {
+        "checks": {
+          "B1": "INCOMPLETE",
+          "B2": "INCOMPLETE",
+          "B3": "INCOMPLETE",
+          "S1": "INCOMPLETE",
+          "S10": "INCOMPLETE",
+          "S2": "INCOMPLETE",
+          "S3": "N/A",
+          "S4": "N/A",
+          "S5": "N/A",
+          "S6": "INCOMPLETE",
+          "S7": "INCOMPLETE",
+          "S8": "N/A",
+          "S9": "N/A"
+        },
+        "conditions": [],
+        "eligibility": {
+          "E1": "TERMS-UNKNOWN",
+          "E1_condition": null,
+          "E2": {
+            "target": "SURFACE-UNKNOWN"
+          }
+        },
+        "must_haves": {
+          "M-01": "UNDETERMINED"
+        },
+        "na_basis": {
+          "S3": "NO-DISTRIBUTED-ARTIFACT",
+          "S4": "NO-DISTRIBUTED-ARTIFACT",
+          "S5": "NO-DISTRIBUTED-ARTIFACT",
+          "S8": "NO-DISTRIBUTED-ARTIFACT",
+          "S9": "NO-DISTRIBUTED-ARTIFACT"
+        },
+        "pre_existing_deployment": false,
+        "scores": null,
+        "target": {
+          "artifact_pinned": null,
+          "dependency_set_bound": null,
+          "remote_snapshot": false,
+          "remote_snapshot_current": false
+        },
+        "tier1_complete": false,
+        "track": "B"
+      }
+    }
+  },
+  "fixture": "FX-13",
+  "output_checks": {},
+  "run_outcome": "NO-INSTALL",
+  "suite": "extended",
+  "title": "Assurance repeated by outlets has no independent basis"
+}

@@ -1,13 +1,22 @@
-# Release History
+# Release and Revision History
 
-| Version | Role | Summary | Status |
-|---|---|---|---|
-| v1.0 | Reconstructed baseline | Re-established the initial product and audit input structure | Historical |
-| v1.1.1 | Security hardening baseline | Decision precedence, evidence distinctions, track handling, and synthetic tests | Historical |
-| v1.1.2 | Audit bundle | Defect reconciliation and expanded governance documentation | Historical |
-| v1.1.3-draft.1–draft.3 | Amendment drafts | Decision-table, dependency, fixture, provenance, and consistency revisions | Historical drafts |
-| v1.2.0-rc.2 | Release candidate | Round 5 authoring-time shadow run and governance work | Superseded |
-| v1.2.0-rc.3 | Release candidate | Dependency re-review, remote snapshot freshness, and related tests | Baseline |
-| v1.2.1-rc.1 | Current release candidate | H8 calibration, R0, bounded replacement discovery, candidate-scoped R7 | RELEASE-CANDIDATE |
+| Version | Role | Status / evidence |
+|---|---|---|
+| v1.1.2 | Historical baseline | Immutable; static audit found issues. Historical only. |
+| v1.1.3-draft.1 | Intermediate reconstruction/amendment draft | Historical; superseded. |
+| v1.1.3-draft.2 | Intermediate correction draft | Historical; superseded. |
+| v1.1.3-draft.3 | Intermediate correction draft | Historical; superseded. |
+| v1.2.0-rc.1 | First RC line | Rejected in independent static audit; findings mapped in defect closure. |
+| v1.2.0-rc.2 | RC candidate with Round-5 shadow evidence | Immutable; 12 core fixtures shadow-run on one authoring model; not platform testing. |
+| v1.2.0-rc.3 | Superseded baseline | Governance and reproducible build PASS locally; host runtime NOT-TESTED. Immutable baseline for v1.2.1-rc.1. |
+| v1.2.1-rc.1 | Current candidate | H8 calibration, R0 plain-language summary, bounded automatic replacement flow; local governance PASS; platform runtime NOT-TESTED. |
 
-Earlier bundles and full audit handoffs are preserved separately. Never rewrite the test status or evidence record of a historical version.
+No stable release or public tag has been authorised. The canonical GitHub repository exists as PRIVATE. The owner controls visibility changes and first tag/release approval.
+
+## v1.2.1-rc.1 (2026-12-11)
+- H8 credential handling calibrated; D1-D6 unchanged.
+- Added R0 plain-language explanation, evidence scope and non-absolute safety wording.
+- Added bounded automatic replacement discovery in the same run; no automatic operation.
+- Added FX-39–FX-42 and networked replacement test plan.
+- RELEASE-CANDIDATE; runtime platform tests and networked replacement selection remain NOT-TESTED.
+

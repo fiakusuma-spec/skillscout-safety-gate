@@ -1,0 +1,81 @@
+{
+  "reference_surface": "claude-ai",
+  "surfaces": {
+    "claude-ai": {
+      "label": "Claude apps (claude.ai web, desktop, mobile): custom skill upload",
+      "package": "skill",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude",
+          "checked": "2026-12-10",
+          "supports": "upload a ZIP of the skill folder under Customize > Skills; code execution required"
+        },
+        {
+          "url": "https://claude.com/docs/skills/how-to",
+          "checked": "2026-12-10",
+          "supports": "the ZIP's top level is the skill folder; description at most 200 characters"
+        }
+      ]
+    },
+    "gemini-app": {
+      "label": "Gemini app (gemini.google.com web or Mac): skill upload",
+      "package": "skill",
+      "sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/18560919",
+          "checked": "2026-12-10",
+          "supports": "uploading files to create a skill is available in the Gemini web app and the Mac app"
+        },
+        {
+          "url": "https://workspaceupdates.googleblog.com/2026/11/share-skills-add-files-from-Drive-Notebook-Photos-to-skills-Gemini-app.html",
+          "checked": "2026-12-10",
+          "supports": "files can be uploaded when a skill is created or uploaded"
+        }
+      ]
+    },
+    "chatgpt-skills": {
+      "label": "ChatGPT Skills (Business, Enterprise, Edu, Healthcare): skill upload",
+      "package": "skill",
+      "sources": [
+        {
+          "url": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt",
+          "checked": "2026-12-10",
+          "supports": "Business, Enterprise, Healthcare and Edu; upload from your computer; uploads are scanned"
+        }
+      ]
+    },
+    "chatgpt-gpt": {
+      "label": "ChatGPT custom GPT (plans without Skills): adapter",
+      "package": "chatgpt-gpt",
+      "sources": [
+        {
+          "url": "https://help.openai.com/en/articles/8554397-creating-a-gpt",
+          "checked": "2026-12-10",
+          "supports": "custom GPT builder; up to 20 knowledge files"
+        },
+        {
+          "url": "https://community.openai.com/t/how-can-i-increase-the-ceiling-for-gpt-instructions-beyond-8000-characters/801867",
+          "checked": "2026-12-10",
+          "supports": "8,000-character instruction limit enforced by the GPT editor (community report, not a help article)"
+        }
+      ]
+    },
+    "github-copilot": {
+      "label": "GitHub Copilot agent skills (agent mode in VS Code, Visual Studio or JetBrains; Copilot CLI; cloud agent): .github/skills or ~/.copilot/skills",
+      "package": "skill",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
+          "checked": "2026-12-10",
+          "supports": "agent mode in VS Code, Visual Studio and JetBrains IDEs, Copilot CLI, cloud agent; IDE support depends on version"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-skills",
+          "checked": "2026-12-10",
+          "supports": ".github/skills (project) and ~/.copilot/skills (personal)"
+        }
+      ]
+    }
+  },
+  "sources_note": "Vendor pages read with a web search tool on 2026-12-10. They are PUBLISHER-CLAIM about each platform; runtime records decide support (RELEASE_STATUS.md)."
+}

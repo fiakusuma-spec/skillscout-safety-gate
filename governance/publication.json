@@ -1,0 +1,8 @@
+{
+  "canonical_source": "https://github.com/fiakusuma-spec/skillscout-safety-gate",
+  "status": "PENDING-OWNER-APPROVAL",
+  "attestation": null,
+  "note": "Canonical repository already exists as PRIVATE. Publication remains PENDING-OWNER-APPROVAL until the owner explicitly changes visibility or approves a public release, the tagged workflow succeeds, and the attestation URL is recorded. The first tag is not authorized by this candidate build.",
+  "repository_visibility": "PRIVATE",
+  "owner_publication_approval": false
+}

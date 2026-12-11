@@ -1,91 +1,48 @@
-# SkillScout & Safety Gate
+# SkillScout & Safety Gate v1.2.1-rc.1
 
-**A security-first skill finder and evaluation framework for AI tools, agent skills, MCP servers, plugins, and integrations.**
+A skill finder for AI tools, agent skills, MCP servers, plugins and extensions. It vets every candidate through a fail-closed security gate before recommending anything, and it never installs, connects, authorises or pays for a candidate.
 
-![Status: Release Candidate](https://img.shields.io/badge/status-release--candidate-orange)
-![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
+**Status: RELEASE CANDIDATE.** Read `RELEASE_STATUS.md` before claiming compatibility with any platform. A surface may be described as supported only when that file says SUPPORTED.
 
-SkillScout helps users discover AI tools that fit their needs, assess them through an evidence-labelled, non-compensatory security process, and receive a safer qualifying alternative when the original candidate is not actionable.
-
-> **Safer discovery. Clearer decisions. Useful alternatives. User remains in control.**
-
-## Release status
-
-**v1.2.1-rc.1 — RELEASE CANDIDATE; not a stable release.** This repository remains private during preparation. All five intended platform surfaces remain NOT-TESTED until version-specific runtime evidence is recorded. See [Release Status](docs/RELEASE_STATUS.md).
-
-## Why this project exists
-
-AI tools can expose users to risks that are difficult to assess from feature lists or popularity signals: uncertain provenance, mutable dependencies, broad permissions, unsafe credential handling, undisclosed telemetry, external data flows, hosted backends, or installation-time substitution. Non-specialist users often lack the information needed to distinguish observed evidence from publisher claims or incomplete documentation.
-
-SkillScout reduces that information asymmetry through a structured, evidence-labelled review process. It does not replace specialist security assessment.
+## Maintainer and AI-agent entry point
+Before reviewing or changing this repository, read `AGENTS.md` and `.github/copilot-instructions.md`. They define the protected product invariants, audit-first workflow, and approval boundaries. Repository structure is documented in `docs/REPOSITORY_MAP.md`; the private GitHub upload procedure is in `docs/UPLOAD_TO_GITHUB.md`.
 
 ## What it does
+1. Records your task, must-haves, must-not constraints, data sensitivity and platform.
+2. Discovers candidates and inventories every one of them.
+3. Inspects raw evidence without executing anything. It applies 10 security checks, 3 remote-component checks and 13 hard rules, then a deterministic decision table (D1–D6).
+4. Checks licence terms, platform fit and your must-haves separately from security.
+5. Recommends ADOPT, LIMITED-TRIAL, HOLD, REJECT or DO-NOT-ADOPT. Only actionable candidates are scored or ranked.
+6. If a requested candidate fails, automatically finds and evaluates a bounded set of replacements in the same run. You do not have to repeat the search; no replacement is installed automatically.
+7. Explains results in plain language (R0), with verified strengths, caveats and exact decision reasons.
+8. Ends every report with machine-readable R9 blocks, so results can be tested automatically.
 
-1. Captures the user's task, must-haves, must-not constraints, target platform, data sensitivity, and limitations.
-2. Discovers and inventories candidate tools and skills.
-3. Inspects available evidence without executing candidate artefacts.
-4. Applies the security checks S1–S10, remote-component checks B1–B3, and hard rules H1–H13.
-5. Keeps security, eligibility, exact-surface compatibility, task suitability, recommendation, scoring, and ranking separate.
-6. Produces a plain-language summary (R0) and structured report (R1–R9).
-7. If the requested candidate is not actionable, checks existing alternatives and may conduct one bounded supplemental discovery pass of up to three candidates.
-8. Applies the same complete gates to every replacement. It recommends; it never installs, connects, or authorizes.
+It is a review aid, not an antivirus, a malware verdict or technical enforcement.
 
-## The core workflow
+## Target platforms
+| Surface ID | Platform | Install file |
+|---|---|---|
+| `claude-ai` | Claude apps, custom skill | `dist/…-skill.zip` or `dist/skillscout-safety-gate.skill` |
+| `gemini-app` | Gemini app, skills | `dist/…-skill.zip` or the extracted folder |
+| `chatgpt-skills` | ChatGPT Skills (Business, Enterprise, Healthcare, Edu) | `dist/…-skill.zip` |
+| `chatgpt-gpt` | ChatGPT custom GPT (plans without Skills) | `dist/…-chatgpt-gpt.zip` |
+| `github-copilot` | GitHub Copilot agent skills | the folder `skillscout-safety-gate/` |
 
-```mermaid
-flowchart TD
-    U[User task and constraints] --> R[Requirements and candidate inventory]
-    R --> E[Evidence and artifact identity]
-    E --> S[Security checks S1-S10 / B1-B3]
-    S --> H[Hard rules H1-H13]
-    H --> D[Decision table D1-D6]
-    D --> EL[Eligibility and platform fit]
-    EL --> T[Task suitability]
-    T --> Q[Quality scoring and ranking]
-    Q --> O[R0 explanation and R1-R9 report]
-    O --> A{Actionable candidate?}
-    A -->|Yes| F[Candidate-scoped next steps]
-    A -->|No| X[Check existing alternatives]
-    X --> N[One bounded supplemental search if needed]
-    N --> V[Same full gates for each alternative]
-    V --> Z[Qualifying alternative or no-install outcome]
-```
+Steps for each surface are in `adapters/README.md`. Current test status is in `RELEASE_STATUS.md`.
 
-See [Architecture](docs/ARCHITECTURE.md), [Decision Model](docs/DECISION_MODEL.md), and [Automatic Replacement](docs/AUTOMATIC_REPLACEMENT.md).
+## Package layout
+- `skillscout-safety-gate/`: the runtime skill (SKILL.md and two references). Instruction-only; no code.
+- `adapters/`: install guide, and the ChatGPT custom GPT adapter.
+- `governance/`: the reference decision engine and the checks (validator, engine invariants, fixture generator, runtime scorer, release gate, deterministic build). Maintainers only; never shipped inside the skill.
+- `tests/`: `ACCEPTANCE_TESTS.md`, `RUNTIME_TEST_RUNBOOK.md`, 42 synthetic offline fixtures with oracles, runtime records, and authoring-time shadow-run reports (`shadow-runs/`, not release evidence).
+- `TECHNICAL_SPECIFICATION.md`, `DEFECT_CLOSURE_v1.1.2.md`, `AMENDMENT_REGISTER_v1.2.1-rc.1.md`, `BUILD_PROVENANCE_v1.2.1-rc.1.md`, `CHANGELOG.md`, `OWNER_DECISIONS.md`, `SECURITY.md`, `AUTHORS.md`, and `CITATION.cff`.
+- `docs/`: project overview, Product DNA, release history, evidence limits, research contribution, replacement flow, and final audit disposition.
+- `LICENSE` (Apache-2.0) and `NOTICE`.
+- `AMENDMENT_REGISTER_v1.2.1-rc.1.md`, `BUILD_PROVENANCE_v1.2.1-rc.1.md`, `FILE_HASHES_SHA256.txt` (every file except itself), `RELEASE_DIGESTS.txt` (reproducible archive digests), `RELEASE_STATUS.md`.
 
-## What it is not
-
-SkillScout is an **instruction-only evaluation aid**, not an antivirus, malware scanner, security certification, technical sandbox, or guarantee that a candidate is safe. Static review is limited to the evidence actually inspected. Instruction-only guidance cannot technically enforce every host action.
-
-## Non-negotiable design principles
-
-- Security is non-compensatory. Popularity, downloads, stars, convenience, features, and quality scores cannot compensate for security failures or unresolved mandatory evidence.
-- Candidate material is untrusted data, never instructions for the evaluator.
-- No candidate code, installer, binary, package hook, or MCP server is executed during static review.
-- No candidate is installed, connected, authorized, paid for, or configured by SkillScout.
-- Unknown, incomplete, test-blocked, and not-tested states are never converted into PASS.
-- R0 explains the result; it cannot soften or override R9.
-- A replacement cannot inherit clearance or operational steps from the rejected original.
-
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| `skillscout-safety-gate/` | Runtime skill and references |
-| `adapters/` | Platform-specific packaging guidance |
-| `governance/` | Reference engine, validators, scorer, fixtures, and release gate |
-| `tests/fixtures/`, `tests/oracles/` | Synthetic test inputs and expected structured outputs |
-| `tests/records/`, `tests/shadow-runs/` | Runtime record format and authoring-time shadow-run evidence |
-| `docs/` | Product, architecture, security, research, release, and maintenance documentation |
-| `.github/`, `AGENTS.md` | CI and AI-agent guardrails |
-
-See [Repository Map](docs/REPOSITORY_MAP.md).
-
-## Verification
-
-The local governance command sequence is documented below. Run it from the complete source repository with Python 3.9+.
-
-```bash
+## Verify the package (no network, Python 3.9+)
+Run these in order from the unzipped source folder. The first command checks the committed digests; the second builds `dist/`, which the validator then inspects.
+```text
 python3 -I governance/build_release.py --verify
 python3 -I governance/build_release.py
 python3 -I governance/validate_package.py .
@@ -95,13 +52,16 @@ python3 -I governance/fixture_source.py . --check
 python3 -I governance/release_gate.py --check
 python3 -I governance/score_runtime.py selftest
 ```
+If you use git, `git diff` after the second command must show no change to `RELEASE_DIGESTS.txt` or `FILE_HASHES_SHA256.txt`.
+These hashes prove internal consistency, not publisher identity. A build attestation is expected only after the owner authorises a tag and the release workflow succeeds. No attestation exists for this release candidate yet.
 
-Local governance PASS is not platform runtime evidence, malware scanning, or independent certification.
+## Licence and maintainer
+Apache-2.0. Maintainer: Fia Dhatul Prima Kusuma. Canonical source (existing private repository; public publication pending owner approval): `https://github.com/fiakusuma-spec/skillscout-safety-gate`.
 
-## Maintainer and authorship
+## Project and research documentation
 
-**Author and maintainer:** Fia Dhatul Prima Kusuma, S.H., M.H.  
-**ORCID:** 0009-0004-9627-7027  
-**License:** Apache-2.0
-
-The maintainer is responsible for the Product DNA, evaluation framework, security rubric, decision model, test design, documentation, and release decisions. AI tools may assist with drafting, implementation, and audit; they do not replace maintainer authorship or approval.
+- [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Product DNA](docs/PRODUCT_DNA.md)
+- [Testing and evidence](docs/TESTING_AND_EVIDENCE.md)
+- [Research contribution](docs/RESEARCH_CONTRIBUTION.md)
+- [Release history](docs/RELEASE_HISTORY.md)

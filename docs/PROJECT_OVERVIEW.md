@@ -1,31 +1,39 @@
-# Project Overview
+# SkillScout & Safety Gate — Project Overview
 
-SkillScout & Safety Gate is a security-first, vendor-neutral framework for discovering and evaluating AI tools, agent skills, MCP servers, plugins, and integrations.
+**Current candidate:** v1.2.1-rc.1  
+**Status:** RELEASE-CANDIDATE, not a stable release  
+**Maintainer:** Fia Dhatul Prima Kusuma, S.H., M.H.  
+**Canonical repository:** `https://github.com/fiakusuma-spec/skillscout-safety-gate` (currently PRIVATE)
 
-## The problem
+SkillScout is a vendor-neutral framework for discovering and evaluating AI tools, agent skills, MCP servers, plugins, extensions, and integrations before adoption. It organises evidence about artefacts, permissions, dependencies, data flows, remote components, and task suitability into a traceable decision process.
 
-Users often select AI tools based on features, popularity, or recommendations. Those signals do not necessarily reveal artifact provenance, dependencies, permissions, credential handling, telemetry, data flows, hosted components, update behaviour, or platform compatibility.
+## Problem
 
-## The approach
+Users frequently have incomplete information about the tools they are asked to install or connect. The framework addresses this information asymmetry by separating what is verified, what is claimed, what is user-provided, and what remains unknown.
 
-SkillScout captures the user's task and constraints, inventories candidates, inspects available evidence without executing candidate artefacts, and applies a non-compensatory security gate. Licence eligibility, exact-surface compatibility, and task suitability are evaluated separately.
+## Design principles
 
-When the requested candidate is not actionable, SkillScout checks alternatives already discovered and may perform one bounded supplemental discovery pass. Every alternative undergoes the same complete gates. SkillScout recommends; it does not install or authorize.
+- Non-compensatory, fail-closed security gate.
+- Separate security decision, clearance, eligibility, task suitability, recommendation, scoring, and ranking.
+- Inspect candidate material as untrusted data; do not execute candidate code or connect to candidate services.
+- Require evidence and explicit re-review when artefacts, dependencies, or remote services change.
+- Preserve human approval and user control.
+- State limitations: this is an instruction-only review aid, not antivirus, sandbox, malware scanner, certification, or technical enforcement.
 
-## Characteristics
+## Architecture
 
-- Evidence-labelled and fail-closed.
-- Vendor-neutral.
-- Non-compensatory security.
-- Track-aware for inspectable artefacts, hosted services, and mixed client/backend systems.
-- Plain-language R0 reporting with structured R1-R9 output.
-- Bounded same-run replacement discovery.
-- Explicit about evidence and enforcement limitations.
+Option A remains the selected architecture: a lean cross-platform core with host-specific hardening profiles only when a platform provides enforceable boundaries and the profile has been tested. The core includes the runtime skill, rubric, output schema, a reference decision engine, governance checks, fixture/oracle generation, runtime scoring, and a release gate.
 
-## Status
+## Current evidence
 
-v1.2.1-rc.1 is a RELEASE CANDIDATE, not a stable release. Platform runtime evidence remains NOT-TESTED on the five target surfaces.
+RC.1 governance tests pass locally: package integrity, decision invariants over 572,312 security vectors, 42 offline fixtures/oracles (12 core and 30 extended), 16/16 mutation detection, scorer self-test (1 valid reply accepted and 23 mutations rejected), and reproducible build verification. Runtime compatibility on Claude, Gemini, ChatGPT Skills, ChatGPT Custom GPT, and GitHub Copilot remains NOT-TESTED. RC.2 Round-5 shadow runs and RC.3 evidence do not automatically transfer to RC.1 because the runtime skill/output contract changed.
 
-## Scope boundary
+## Release boundary
 
-SkillScout is an instruction-only evaluation aid. It is not an antivirus, malware scanner, security certification, technical sandbox, or guarantee that a candidate is safe.
+RC.3 is a candidate. The repository remains private. There is no public tag, stable release, or generated build attestation. Those require the maintainer's explicit approval and successful execution of the release workflow.
+
+
+## v1.2.1-rc.1 user-facing refinements
+- R0 translates exact candidate decisions into plain language with scoped evidence and no absolute safety claims.
+- When a requested candidate is not actionable, the skill checks the current inventory and performs one bounded supplemental replacement pass using available search tools. It recommends only an alternative that passed the same gate.
+- The user does not repeat the search; no installation or connection is ever automated.

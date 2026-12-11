@@ -1,8 +1,13 @@
 SkillScout & Safety Gate
 Copyright 2026 Fia Dhatul Prima Kusuma
 
-Licensed under the Apache License, Version 2.0. See LICENSE.
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-The Apache-2.0 license does not grant trademark rights in the project name or brand.
+"SkillScout" and "SkillScout & Safety Gate" are names used by the copyright holder.
+As stated in Section 6 of the Apache License 2.0, the licence does not grant
+permission to use these names, except as required for reasonable and customary
+use in describing the origin of the work and reproducing the content of this
+NOTICE file.
 
-SkillScout is an instruction-only evaluation aid. It is not an antivirus, malware scanner, security certification, or guarantee of safety.
+This software is a review aid. It is not an antivirus, a malware verdict, a
+security certification, or a technical enforcement mechanism.

@@ -4,8 +4,8 @@
 **Author and maintainer:** Fia Dhatul Prima Kusuma, S.H., M.H.  
 **ORCID:** 0009-0004-9627-7027  
 **Copyright:** Copyright 2026 Fia Dhatul Prima Kusuma  
-**License:** Apache-2.0 (see LICENSE and NOTICE).
+**Licence:** Apache-2.0 (see `LICENSE` and `NOTICE`).
 
-The maintainer is responsible for the Product DNA, evaluation framework, security rubric, decision model, test design, documentation, and release decisions. AI tools may assist with drafting, implementation, analysis, and audit. Such assistance does not replace the maintainer's authorship, judgement, review, or approval.
+The author is responsible for the project's Product DNA, evaluation framework, security rubric, decision model, test design, documentation, and release decisions. Contributions from external tools or AI assistants are drafting, analysis, or audit assistance; they do not replace the maintainer's authorship, review, and approval responsibility.
 
-This file is an attribution record, not cryptographic proof of identity, authorship, or build provenance.
+The public canonical repository is not yet authorised. The repository currently exists as a private repository at `https://github.com/fiakusuma-spec/skillscout-safety-gate`. This file is an attribution record, not a cryptographic proof of identity or authorship.
