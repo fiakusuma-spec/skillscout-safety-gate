@@ -8,4 +8,4 @@
 
 The author is responsible for the project's Product DNA, evaluation framework, security rubric, decision model, test design, documentation, and release decisions. Contributions from external tools or AI assistants are drafting, analysis, or audit assistance; they do not replace the maintainer's authorship, review, and approval responsibility.
 
-The public canonical repository is not yet authorised. The repository currently exists as a private repository at `https://github.com/fiakusuma-spec/skillscout-safety-gate`. This file is an attribution record, not a cryptographic proof of identity or authorship.
+The canonical repository is `https://github.com/fiakusuma-spec/skillscout-safety-gate`. Repository visibility and release publication are controlled separately by the maintainer and recorded in `RELEASE_STATUS.md`. This file is an attribution record, not a cryptographic proof of identity or authorship.
