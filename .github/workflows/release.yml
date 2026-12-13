@@ -2,7 +2,7 @@
 # Runs governance on every push and pull request. On a v* tag it also rebuilds the archives
 # reproducibly, verifies them against RELEASE_DIGESTS.txt, creates GitHub artifact attestations
 # (keyless, tied to this workflow) and publishes a GitHub Release.
-# Authoring note: this workflow was written offline and has not yet run; its first run is on publication.
+# Authoring note: the governance job runs on every push and pull request; the tag-triggered release job first runs on the first authorised tag.
 # Pinning: setup-python and attest-build-provenance are pinned to verified commit SHAs. Source checkout uses Git's SHA-256 repository object format to match this repository.
 # actions/attest-build-provenance v2.4.0 is pinned to its verified release commit SHA.
 # Git ref lookup checked against the official actions/attest-build-provenance repository on 2026-12-11.

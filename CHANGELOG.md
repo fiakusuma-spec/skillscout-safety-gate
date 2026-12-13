@@ -1,6 +1,12 @@
 # Changelog
 
-## v1.2.1-rc.1 (2026-12-11, not published)
+## v1.2.1-rc.1 (2026-12-11, release candidate)
+
+### Pre-publication corrections (2026-12-13)
+- `DIST_SHA256SUMS_v1.2.1-rc.1.txt` no longer records a digest for the source archive. The source archive contains that record, so the value could never verify. A GOV-03 check now requires every recorded digest to match the build. Skill and Custom GPT archive digests are unchanged.
+- Commit author and committer email addresses were replaced with the maintainer's GitHub noreply address, and the author name was written in full, before publication. File contents, commit messages, dates and history structure are unchanged and were verified commit by commit.
+- Release-state statements in `docs/MAINTAINER_WORKFLOW.md`, `docs/PROJECT_OVERVIEW.md`, `docs/UPLOAD_STATUS.md` and the release workflow header now point to the generated status records instead of asserting a fixed visibility.
+- No change to D1-D6, H1-H13, B1-B3, Q1-Q9, the decision engine, the runtime skill, the adapters, fixtures or oracles.
 
 ### Accepted changes
 - H8 now distinguishes explicit secret exposure from host-managed local environment/configuration patterns. A local `env` example alone does not create a BLOCKER; storage/enforcement evidence determines S7.

@@ -1,5 +1,7 @@
 # Repository Upload and Synchronisation Status
 
+> Historical record of the 2026-12-11 source import. For the current state, see [`../RELEASE_STATUS.md`](../RELEASE_STATUS.md).
+
 ## Source import
 
 **Status: COMPLETED.** The canonical v1.2.1-rc.1 source package has been imported into the repository branch. The runtime skill, canonical rubric and output schema, reference decision engine, governance scripts, fixtures and oracles, acceptance tests, runtime runbook, adapters, release records, and source manifests are present.

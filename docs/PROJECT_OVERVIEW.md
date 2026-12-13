@@ -38,7 +38,7 @@ Runtime compatibility on Claude, Gemini, ChatGPT Skills, ChatGPT Custom GPT, and
 
 ## Release boundary
 
-v1.2.1-rc.1 remains a release candidate. The repository remains private. There is no public tag, stable release, or generated build attestation. Those require the maintainer's explicit approval and successful execution of the release workflow.
+v1.2.1-rc.1 remains a release candidate, not a stable release. Repository visibility, tags and build attestation are recorded in `RELEASE_STATUS.md` and `governance/publication.json`. Each of them requires the maintainer's explicit approval and, for attestation, successful execution of the release workflow.
 
 ## v1.2.1-rc.1 user-facing refinements
 
