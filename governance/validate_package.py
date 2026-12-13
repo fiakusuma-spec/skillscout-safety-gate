@@ -114,6 +114,22 @@ def gov03(root: str) -> None:
                 names = sorted(zf.namelist())
             want = sorted(RUNTIME_FILES)
             check("GOV-03", names == want, f"{name}: runtime archive must contain exactly {want}, got {names}")
+    # Committed distribution digests must match this build. The source archive contains this
+    # record, so a source-archive digest stored in it can never verify (Phase A2 BLK-2).
+    record = f"DIST_SHA256SUMS_v{VERSION}.txt"
+    if os.path.isfile(os.path.join(root, record)):
+        for line in text(root, record).splitlines():
+            if not line.strip():
+                continue
+            digest, _, fname = line.partition("  ")
+            check("GOV-03", not fname.endswith("-source.zip"),
+                  f"{record}: must not record the self-containing source archive {fname}")
+            built = os.path.join(dist, fname)
+            ok = False
+            if os.path.isfile(built):
+                with open(built, "rb") as fh:
+                    ok = hashlib.sha256(fh.read()).hexdigest() == digest
+            check("GOV-03", ok, f"{record}: {fname} does not match the built archive")
 
 
 def gov04(root: str) -> None:
