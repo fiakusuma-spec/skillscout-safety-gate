@@ -18,3 +18,32 @@ The open owner items from v1.1.2 (licence, maintainer, canonical source, provena
 - The existing canonical repository was verified as `fiakusuma-spec/skillscout-safety-gate`, visibility PRIVATE, default branch `main`, on 2026-12-11.
 - No repository visibility change, tag, release or public publication is performed by this build.
 - The provenance action is pinned to `actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be` (v2.4.0). The tag ref was resolved through the official GitHub repository; commit is the pinned target.
+
+## Owner ratification record (2026-12-13)
+
+The original entries above are unchanged. This is a separate, dated, append-only entry.
+
+**Date of the owner's decision: 2026-12-13.** On this date the owner reviewed the decisions of 2026-12-10 that were made by the maintainer's delegate, and gave the choices below in writing in a working session. An AI agent recorded them here at that instruction. The choices are the owner's. The 2026-12-10 decisions were still made by the delegate on that date; this entry does not change that history.
+
+| Item | Owner choice | Note |
+|---|---|---|
+| Licence | **RATIFIED**: Apache-2.0 | |
+| Maintainer | **AMENDED**: identity and ORCID `0009-0004-9627-7027` ratified; the role wording in `AUTHORS.md` is amended to "Project Founder and Intellectual Contributor" | The wording is amended in a separate commit. It does not state or imply sole authorship of all code or implementation. |
+| Copyright | **RATIFIED**: `Copyright 2026 Fia Dhatul Prima Kusuma` | |
+| Canonical source | **RATIFIED**: `https://github.com/fiakusuma-spec/skillscout-safety-gate` | Repository identity and rename were verified by numeric repository ID 1495130644 on 2026-12-13. The repository is PRIVATE. This entry does not publish it. |
+| Provenance | **RATIFIED** as the planned method only: GitHub artifact attestations | Status remains NOT-TESTED until an attestation is actually created and verified. None has been created. |
+| Reference runtime surface | **RATIFIED**: `claude-ai` | |
+| Claimed surfaces | **RATIFIED**: `claude-ai`, `gemini-app`, `chatgpt-skills`, `chatgpt-gpt`, `github-copilot` | Every surface keeps its NOT-TESTED status. |
+| Version | **RATIFIED**: `1.2.1-rc.1` as a release candidate | It is not a stable release. |
+
+### Owner decisions of 2026-12-12, recorded on 2026-12-13
+
+| Decision | Owner choice |
+|---|---|
+| Initial validation hosts | **RECORDED**: `claude-ai` and `gemini-app`. This is the order of validation. It does not narrow the declared surfaces and is not a compatibility claim. |
+| Token-saving rubric | **RECORDED**: remains conditional on a parity test. |
+| Internal decision-model simplification | **RECORDED**: not urgent. |
+
+### Limits of this entry
+
+This entry changes no release status, publication state or test status. The package remains RELEASE-CANDIDATE. All five surfaces remain NOT-TESTED. No tag, release or attestation exists. Repository visibility is unchanged.
