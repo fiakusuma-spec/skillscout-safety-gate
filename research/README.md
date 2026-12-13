@@ -82,12 +82,16 @@ Not done: literature review, user study, external pilot, cross-host runtime eval
 
 The maintainer has identified due diligence, burden of proof, preventive duty of care, accountability and AI governance as candidate lenses for possible future study. **No project source yet develops any of them.** This folder therefore makes no statement about what any of them requires, and no statement about the law, standards or policy of Australia, the European Union, Indonesia or Southeast Asia. Any comparison across those jurisdictions would need primary sources that are not yet collected.
 
-The only accountability-related material in the repository is project-internal: the maintainer's responsibility for authorship, review and approval ([`../AUTHORS.md`](../AUTHORS.md)), and the use of an accountable, identifiable maintainer as one provenance criterion when evaluating candidates ([`../skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md`](../skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md)). Neither is a legal analysis.
+The only accountability-related material in the repository is project-internal: the maintainer's responsibility for review and approval ([`../AUTHORS.md`](../AUTHORS.md)), and the use of an accountable, identifiable maintainer as one provenance criterion when evaluating candidates ([`../skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md`](../skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md)). Neither is a legal analysis.
 
 ## 8. References
 
 None are cited. No reference list exists yet, and none is implied. A reference list will be added only after the literature review has actually been carried out.
 
-## 9. How to cite
+## 9. Version history
+
+This folder is a living document. Its version history is kept in [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md), section 6. Earlier versions remain in Git.
+
+## 10. How to cite
 
 Do not cite this folder as a research finding. To cite the software, use [`../CITATION.cff`](../CITATION.cff). A completed working paper, if and when one exists, would be listed in [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md).

@@ -47,7 +47,8 @@ All sources are in this repository. No external source was used, and none is cit
 | [`../docs/SECURITY_AND_TRUST_MODEL.md`](../docs/SECURITY_AND_TRUST_MODEL.md) | Threat scope and trust boundaries |
 | [`../docs/TESTING_AND_EVIDENCE.md`](../docs/TESTING_AND_EVIDENCE.md) | Evidence categories and local governance results |
 | [`../RELEASE_STATUS.md`](../RELEASE_STATUS.md) | Host-surface status |
-| [`../AUTHORS.md`](../AUTHORS.md) | Authorship and approval responsibility |
+| [`../AUTHORS.md`](../AUTHORS.md) | Role attribution and approval responsibility |
+| [`../docs/INTELLECTUAL_CONTRIBUTION.md`](../docs/INTELLECTUAL_CONTRIBUTION.md) | The founder's contribution record. It is separate from any research finding and is not evidence for one. |
 | Maintainer's working statement, 13 December 2026 | Candidate research question, sub-questions and staged methodology outline. This statement is an owner-authored working document and is not a peer-reviewed source. |
 
 ## 4. Material still needed
@@ -67,3 +68,12 @@ All sources are in this repository. No external source was used, and none is cit
 ## 5. Relationship to publication
 
 The repository's publication does not depend on the working paper. This folder exists so that readers can see accurately what research has and has not been done. The working paper is continuing academic work and will be recorded here when it exists, with its true status (draft, submitted, reviewed or published).
+
+## 6. Version history
+
+This folder is a living document. Entries are appended and earlier versions stay in Git. A version entry records what changed. It is not a claim that research has progressed.
+
+| Version | Date | Change | Research status effect |
+|---|---|---|---|
+| 1.0 | 2026-12-13 | First edition: research direction, provisional research questions, candidate methodology, and the separation of research done from research not done (commit `7faadf1`). | None. The working paper stays in preparation. |
+| 1.1 | 2026-12-13 | Version history added. Accountability wording in `README.md` aligned with the amended `AUTHORS.md` (review and approval responsibility, no authorship statement). Cross-reference added to the Intellectual Contribution Record. | None. No research content, finding, source or claim was added or changed. |
