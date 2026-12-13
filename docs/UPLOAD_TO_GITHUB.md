@@ -6,7 +6,7 @@
 - Source import: **COMPLETED**; do not repeat the ZIP upload or source import.
 - Current product candidate: `v1.2.1-rc.1`, status `RELEASE-CANDIDATE`.
 - Initial product scope: four ecosystems (ChatGPT, Claude, Google Gemini, GitHub Copilot), represented by five host-surface IDs.
-- Repository visibility remains **PRIVATE** until the maintainer performs the explicit visibility change.
+- Repository visibility is recorded in `RELEASE_STATUS.md`. Changing it is an explicit maintainer action; no tool or agent changes it.
 
 ## Branch promotion workflow
 

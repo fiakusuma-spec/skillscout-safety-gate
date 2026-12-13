@@ -11,7 +11,7 @@
 | v1.2.0-rc.3 | Superseded baseline | Governance and reproducible build PASS locally; host runtime NOT-TESTED. Immutable baseline for v1.2.1-rc.1. |
 | v1.2.1-rc.1 | Current candidate | H8 calibration, R0 plain-language summary, bounded automatic replacement flow; local governance PASS; platform runtime NOT-TESTED. |
 
-No stable release or public tag has been authorised. The canonical GitHub repository exists as PRIVATE. The owner controls visibility changes and first tag/release approval.
+No stable release has been authorised. Repository visibility, tags and the build attestation are recorded in [`../RELEASE_STATUS.md`](../RELEASE_STATUS.md) and `../governance/publication.json`. The owner controls visibility changes and first tag/release approval.
 
 ## v1.2.1-rc.1 (2026-12-11)
 - H8 credential handling calibrated; D1-D6 unchanged.
