@@ -47,3 +47,19 @@ The original entries above are unchanged. This is a separate, dated, append-only
 ### Limits of this entry
 
 This entry changes no release status, publication state or test status. The package remains RELEASE-CANDIDATE. All five surfaces remain NOT-TESTED. No tag, release or attestation exists. Repository visibility is unchanged.
+
+## Owner decisions recorded on 2026-12-14 (UTC)
+
+This is a separate, dated, append-only entry. The entries above are unchanged.
+
+**Date of the owner's decisions: 14 December 2026 (UTC), which is 15 December 2026 in WIB (UTC+7).** On this date the owner confirmed the decisions below in writing, in a working session. An AI agent recorded them here at the owner's instruction. The decisions are the owner's.
+
+| Decision | Owner choice |
+|---|---|
+| Branch protection for `main` | **RECORDED**: adopted as the long-term policy for the `main` branch. This entry changes no GitHub setting; branch protection is not yet enabled. |
+| Predecessor pull request #3 | **RECORDED**: it may be prepared only in a separate branch and must not be merged. It is not part of this repository. |
+| Node.js 20 deprecation warning in CI | **RECORDED**: backlog only; not worked on now. No upgrade, dependency change or workflow change is made. |
+
+### Limits of this entry
+
+This entry changes no release status, publication state, test status, repository visibility, licence or GitHub setting. It records no decision about repository visibility. The package remains RELEASE-CANDIDATE. All five surfaces remain NOT-TESTED. No tag, release or attestation exists.
