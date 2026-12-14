@@ -2,5 +2,6 @@
   "canonical_source": "https://github.com/fiakusuma-spec/skillscout-safety-gate",
   "status": "RELEASE-CANDIDATE",
   "attestation": null,
-  "note": "This file records only facts that stay true when read. Repository visibility, owner publication approval, tag creation and the build attestation URL are not recorded here at this commit. Each is recorded by a separate commit made after the corresponding operation has been approved and carried out, as described in docs/UPLOAD_TO_GITHUB.md. Package status remains RELEASE-CANDIDATE: no host surface is SUPPORTED and all five remain NOT-TESTED."
+  "repository_visibility": "PUBLIC",
+  "note": "This file records only facts that stay true when read. Repository visibility is PUBLIC as confirmed by GitHub repository metadata on 2026-12-14. No versioned stable software release, tag or build attestation has been recorded. Package status remains RELEASE-CANDIDATE: no host surface is SUPPORTED and all five remain NOT-TESTED."
 }
