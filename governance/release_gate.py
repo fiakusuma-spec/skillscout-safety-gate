@@ -92,7 +92,7 @@ def render(s: dict) -> str:
     p = s["publication"]
     lines += [
         "",
-        f"Canonical source: `{p.get('canonical_source')}` (repository visibility: {p.get('repository_visibility', 'NOT-RECORDED')}; public release requires owner approval), publication status: {p.get('status')}.",
+        f"Canonical source: `{p.get('canonical_source')}` (repository visibility: {p.get('repository_visibility', 'NOT-RECORDED')}; a versioned product release requires owner approval and is separate from repository visibility), publication status: {p.get('status')}.",
         f"Build attestation: {p.get('attestation') or 'none yet'}.",
         "",
         "Only surfaces marked SUPPORTED may be claimed. A surface marked NOT-TESTED, TESTING-INCOMPLETE or "

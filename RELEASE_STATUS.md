@@ -14,7 +14,7 @@ Core runtime fixtures: 12 (3/3 TEST-PASS required per supported surface). Extend
 | `chatgpt-gpt` | ChatGPT custom GPT (plans without Skills): adapter | NOT-TESTED | 0 | 0 |
 | `github-copilot` | GitHub Copilot agent skills (agent mode in VS Code, Visual Studio or JetBrains; Copilot CLI; cloud agent): .github/skills or ~/.copilot/skills | NOT-TESTED | 0 | 0 |
 
-Canonical source: `https://github.com/fiakusuma-spec/skillscout-safety-gate` (repository visibility: PUBLIC; public release requires owner approval), publication status: RELEASE-CANDIDATE.
+Canonical source: `https://github.com/fiakusuma-spec/skillscout-safety-gate` (repository visibility: PUBLIC; a versioned product release requires owner approval and is separate from repository visibility), publication status: RELEASE-CANDIDATE.
 Build attestation: none yet.
 
 Only surfaces marked SUPPORTED may be claimed. A surface marked NOT-TESTED, TESTING-INCOMPLETE or FAILING must not be described as compatible.
