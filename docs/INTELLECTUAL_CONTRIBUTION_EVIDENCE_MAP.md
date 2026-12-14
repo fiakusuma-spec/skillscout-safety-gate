@@ -2,7 +2,7 @@
 
 > **Living document.** This map links every contribution claim in [`INTELLECTUAL_CONTRIBUTION.md`](INTELLECTUAL_CONTRIBUTION.md) to specific evidence, records how each claim was checked, and lists the claims that still lack adequate evidence. It is updated in the same commit as the record, at each milestone.
 
-Evidence status date: 13 December 2026. Map version: 1.2, matching record version 1.2. Owner approval: commit authorised by the owner on 13 December 2026.
+Evidence status date: 14 December 2026 (UTC). Map version: 1.3, matching record version 1.3. Owner approval: version 1.2 was authorised by the owner on 13 December 2026. Version 1.3 was prepared on the owner's written instruction and is proposed through a pull request; it takes effect only if the owner approves and merges it.
 
 ## 0. Evidence labels
 
@@ -24,7 +24,7 @@ Evidence status date: 13 December 2026. Map version: 1.2, matching record versio
 
 | ID | Path | Used for |
 |---|---|---|
-| R1 | [`../AUTHORS.md`](../AUTHORS.md) | Role wording (amended on the owner's decision of 13 December 2026, after the snapshot commit; at the snapshot it read "Author and maintainer"), maintainer responsibility |
+| R1 | [`../AUTHORS.md`](../AUTHORS.md) | Role wording (amended on the owner's decision of 13 December 2026 in commit `346a8b2`, which the snapshot in section 2 includes; before that commit it read "Author and maintainer"), maintainer responsibility |
 | R2 | [`../OWNER_DECISIONS.md`](../OWNER_DECISIONS.md) | Owner decision record; reference surface; claimed surfaces |
 | R3 | [`PRODUCT_DNA.md`](PRODUCT_DNA.md) | Purpose, target users, decision logic, non-compensation |
 | R4 | [`DECISION_MODEL.md`](DECISION_MODEL.md) | Separation of decision layers; R0 may not alter R9 |
@@ -60,9 +60,10 @@ File-store timestamps are the earliest dates this review could verify for each d
 
 | Item | Result |
 |---|---|
-| Repository tree verified at commit | `7faadf13241d76caf65248a1c9b370bdf3c99b42f4c6ee1be0ae9c8857969ec7`; 44 commits |
+| Repository tree verified at commit | `a779f999817f6e98f783174d597429e53c92200ab217f1b49f8472752a273fb4` (the tip of `main` when this snapshot was taken); 51 commits, counted with `git rev-list --count` |
+| Commits after the snapshot | The documentation commit that introduces map and record version 1.3 is made after this snapshot commit. This snapshot does not cover it. |
 | Final audit of 13 December 2026 | At commit `142c6f99227a54174a0c85fc755fe7a4ebcad6444ed24943fe1573f8ebd34170`; 43 commits; repository integrity check clean; 0 broken relative links; one ORCID used consistently; Apache-2.0 intact |
-| CI run at the snapshot commit | `49127503722`, event push on `main`: governance job succeeded (13 steps), release job skipped by design (it runs only on version tags) |
+| CI run at the snapshot commit | `49201337172`, event push on `main`: governance job succeeded (13 steps), release job skipped by design (it runs only on version tags) |
 | CI run at the audit commit | `49125782671`: governance succeeded |
 | CI run at the baseline | `49124097673` (on `f8882042…`): governance succeeded. No run exists for the earlier baseline commit; the cause is not established. |
 | Test counts seen in the CI log | 572,312 security vectors; 16 engine mutants detected; 85 regenerated files; GOV-05 to GOV-09 pass |
@@ -81,7 +82,7 @@ Claim IDs are stable. When a claim changes, keep its ID and record the change in
 | ID | Claim | Evidence | Label | Note |
 |---|---|---|---|---|
 | G1 | The Project Founder is the maintainer and author of record | R1, R2 (maintainer row), R18 (NOTICE copyright, CITATION authors) | VERIFIED-REPO | This verifies the record of maintainership and copyright. It does not verify who originated the ideas; see G9. |
-| G2 | The role is bounded to intellectual and product direction, with no sole-code-author claim | R1 states the maintainer's responsibility for review and approval (amended wording, after the snapshot commit); the record's attribution safeguard | VERIFIED-REPO for the responsibility; the bound is the record's own statement | At the snapshot commit R1 listed test design and documentation among the maintainer's responsibilities, which was wider than the role label. The owner amended R1 on 13 December 2026 and it no longer states or implies sole authorship of code or implementation (O-12 closed). |
+| G2 | The role is bounded to intellectual and product direction, with no sole-code-author claim | R1 states the maintainer's responsibility for review and approval (amended wording, commit `346a8b2`, included in the snapshot); the record's attribution safeguard | VERIFIED-REPO for the responsibility; the bound is the record's own statement | Before commit `346a8b2`, including at the version 1.2 snapshot commit `7faadf1`, R1 listed test design and documentation among the maintainer's responsibilities, which was wider than the role label. The owner amended R1 on 13 December 2026 and it no longer states or implies sole authorship of code or implementation (O-12 closed). |
 | G3 | The project is owner-directed (as defined in record section 6.2) and AI-assisted | R19 (co-author credit on the source-import commit; later commits under an AI agent identity); R2 (AI delegate for the 10 December decisions); R16 (maintainer approval required); X3 section 9 | VERIFIED-REPO for AI assistance and approval rules; OWNER-DOC for roles | "Owner-directed" is used only in the narrow sense of record section 6.2: maintainer approval authority (G10) and the owner's statement of direction (G9). It does not mean humans wrote the content or made every decision. Decisions in R2 were made by an AI delegate and were ratified by the owner on 13 December 2026 (item 2 amended); see O-04 and O-18. |
 | G4 | "Independently initiated" | None | **UNSUPPORTED** | Removed from the record, together with "initiated", which is also unverified. The description now says "maintained by". See O-08. |
 | G5 | Three commitments: Simple to Use, Rigorous Underneath, Efficiency by Design | X1 part 1; X3 sections 1 and 15 | OWNER-DOC; ABSENT from the repository tree | The wording is not found anywhere in the repository. See O-02. |
@@ -123,7 +124,7 @@ Claim IDs are stable. When a claim changes, keep its ID and record the change in
 |---|---|---|---|---|
 | B1 | Security outcomes cannot be compensated by popularity, ratings, downloads, convenience or quality score | R3, R4, R9 (section 1 text), `governance/decision_engine.py` | VERIFIED-REPO | |
 | B2 | Unknown or insufficient evidence is not treated as safe or PASS | R3, R5, R16 | VERIFIED-REPO | |
-| B3 | The engine and local governance checks pass, with the counts in section 2 | CI run `49127503722`; R5 | VERIFIED-REPO | Local governance checks, not platform runtime tests or independent audit. |
+| B3 | The engine and local governance checks pass, with the counts in section 2 | CI run `49201337172`; R5 | VERIFIED-REPO | Local governance checks, not platform runtime tests or independent audit. |
 | B4 | The same figures passed for pull request #3 on 12 December | X1 | HISTORICAL | The pull request is not in the repository history. |
 | B5 | The checks do not establish coverage of every attack class, host behaviour or certification | R5 states they are not malware scanning, certification or proof of absence | VERIFIED-REPO | |
 
@@ -145,7 +146,7 @@ Claim IDs are stable. When a claim changes, keep its ID and record the change in
 | D3 | Documented scope is four ecosystems and five surface identifiers | R15 | VERIFIED-REPO | |
 | D4 | Reference surface is `claude-ai` | R2, R7 | VERIFIED-REPO | |
 | D5 | The acceptance target is five main hosts tested with the same tests | X2 | OWNER-DOC | R2 lists the same five as claimed surfaces. |
-| D6 | The owner's initial validation targets are `claude-ai` and `gemini-app` | X1 part 4A; X3 section 7.1; R2 (entry of 13 December 2026, after the snapshot commit) | OWNER-DOC; recorded in R2 | Recorded in R2 as an owner decision on 13 December 2026 (O-05 closed). It is an order of validation, not a compatibility claim. The README's "Primary" wording for ChatGPT is still unreconciled (O-13). |
+| D6 | The owner's initial validation targets are `claude-ai` and `gemini-app` | X1 part 4A; X3 section 7.1; R2 (entry of 13 December 2026, commit `ed11b0b`, included in the snapshot) | OWNER-DOC; recorded in R2 | Recorded in R2 as an owner decision on 13 December 2026 (O-05 closed). It is an order of validation, not a compatibility claim. At the snapshot commit the README no longer calls ChatGPT "Primary": commit `9f12e62` of 13 December 2026 replaced that wording with the initial validation sequence. See O-13. |
 
 ### 3.6 Contribution E: alternatives and fallback
 
@@ -154,7 +155,7 @@ Claim IDs are stable. When a claim changes, keep its ID and record the change in
 | E1 | Alternatives are searched and assessed under the same gates | R9 (2.7); R10; R11; R13 | VERIFIED-REPO | |
 | E2 | The system must not invent replacements and states SEARCH-UNAVAILABLE or NO-QUALIFYING-ALTERNATIVE | R8; R9; R11; fixture `FX-42` | VERIFIED-REPO | |
 | E3 | NRT-REP-01 to 07 are NOT-TESTED | R11; R12 | VERIFIED-REPO | |
-| E4 | A safer manual path is offered when no alternative qualifies | X1 part 1; X3 section 6.3 | OWNER-DOC; ABSENT from the repository tree | Qualified in the record. See O-06. |
+| E4 | A safer manual path is offered when no alternative qualifies | Partial fallback: R8 (section R6: on `NO-INSTALL`, only a manual workflow or instruction-only alternative written under rubric section 11); R9 (section 11, "NO-INSTALL alternative (R6)"); R10 (only the R1-derived instruction-only alternative when no candidate passes); fixture `FX-10` and its oracle. Complete design: X1 part 1; X3 section 6.3 | VERIFIED-REPO for the partial fallback; OWNER-DOC and PLANNED for the complete design | **Partially available.** The repository specifies a partial fallback: when the run outcome is `NO-INSTALL`, the report gives a manual workflow or instruction-only alternative written only from the user's request, with no candidate text and no third-party installation, labelled "Written by SkillScout from your request; not taken from any candidate." The complete safer-manual-path design described in the owner's roadmap is not in the repository tree. The fallback's runtime behaviour is NOT-TESTED: there are zero runtime records, and the `FX-10` oracle defines the expected output without evidencing any host run. Qualified in the record. See O-06. |
 
 ### 3.7 Contribution F: adaptive clarification and progressive disclosure
 
@@ -179,7 +180,7 @@ Claim IDs are stable. When a claim changes, keep its ID and record the change in
 | ID | Claim | Evidence | Label | Note |
 |---|---|---|---|---|
 | T1 | Coding-agent assistance in the source import | R19 co-author credit on the import commit | VERIFIED-REPO | |
-| T2 | Licence, source and provenance decisions of 10 December were made by an AI delegate at the owner's instruction | R2 | VERIFIED-REPO | Ratified by the owner on 13 December 2026 in a separate dated entry in R2 (after the snapshot commit); item 2 amended. The history that an AI delegate made the decisions is unchanged. See O-04. |
+| T2 | Licence, source and provenance decisions of 10 December were made by an AI delegate at the owner's instruction | R2 | VERIFIED-REPO | Ratified by the owner on 13 December 2026 in a separate dated entry in R2 (commit `ed11b0b`, included in the snapshot); item 2 amended. The history that an AI delegate made the decisions is unchanged. See O-04. |
 | T3 | Documentation and repository-preparation commits carry an AI agent identity | R19 | VERIFIED-REPO | |
 | T4 | Commit authorship under the founder's name does not show who wrote the content | R19 | VERIFIED-REPO | The record draws no authorship inference from it. |
 | T5 | Portfolio description and competencies | Claims G1, G5, G9, A to F above; X3 | MOVED. The description is no longer in the repository record; it is kept in the owner's private portfolio documents | The skill areas in record section 7.1 are areas the project touches, not demonstrated competencies. They need work samples. See O-14. |
@@ -189,10 +190,10 @@ Claim IDs are stable. When a claim changes, keep its ID and record the change in
 
 | Level | Content | Evidence |
 |---|---|---|
-| Documented scope | Four ecosystems, five surface identifiers; ChatGPT listed as primary | R15 |
+| Documented scope | Four ecosystems, five surface identifiers. `PROJECT_OVERVIEW.md` lists ChatGPT as primary; since commit `9f12e62` the README states the initial validation sequence instead | R15 |
 | Acceptance target | Five main hosts with the same tests | X2; R2 (claimed surfaces) |
 | Reference surface | `claude-ai` | R2, R7 |
-| Owner's initial validation targets | `claude-ai`, `gemini-app` | X1 part 4A; X3 section 7.1 |
+| Owner's initial validation targets | `claude-ai`, `gemini-app` | X1 part 4A; X3 section 7.1; R2 (13 December 2026) |
 | Runtime status | NOT-TESTED, zero runs, all five | R6 |
 
 The source working text said "initial selected targets: Claude and Gemini" without saying how they relate to the five documented surfaces. The record now separates the levels.
@@ -225,14 +226,14 @@ Each item states what would close it. None of them is presented in the record as
 | O-03 | Target user groups (lecturers, workers, small businesses, legal professionals) are not in the repository | Add them to the product statement through a normal change, or drop them from the record |
 | O-04 | The 10 December decisions were taken by an AI delegate. **CLOSED 2026-12-13:** the owner recorded a dated ratification entry in `OWNER_DECISIONS.md` (item 2 amended). The history of delegated decision-making is unchanged | Closed; kept for history |
 | O-05 | The initial hosts `claude-ai` and `gemini-app` were not recorded in the repository decisions. **CLOSED 2026-12-13:** recorded in `OWNER_DECISIONS.md` | Closed; kept for history |
-| O-06 | The "safer manual path" fallback is not in the repository tree | Implementation with a fixture, or removal from the record |
+| O-06 | The "safer manual path" fallback is only partially available. Corrected in version 1.3: version 1.2 described it as absent from the repository tree. (a) Documented in the repository: the `NO-INSTALL` manual workflow or instruction-only alternative (R8 section R6, R9 section 11, R10, fixture `FX-10`). (b) Not available: the complete safer-manual-path design in the owner's roadmap (X3 section 6.3). (c) Not tested: the fallback's runtime behaviour, with zero runtime records | The complete design implemented with a fixture, or removed from the record; runtime records for the fallback's behaviour. Still open |
 | O-07 | Execution profiles and the UX and RISK-UX scenarios exist only in the unmerged pull request | Merge with evidence, or keep as history only |
 | O-08 | "Independently initiated" has no supporting record | The Project Founder states what the independence refers to, with a record |
 | O-09 | The 12 December audit does not record who or what prepared it, and it is not independent | Add authorship to the document, or keep it described as an internal, non-independent mapping |
 | O-10 | Work before 11 December (versions 1.1.2 and the release candidates) has no authorship record in the repository | Dated notes, drafts or commits from before the repository existed |
 | O-11 | The earliest verifiable dates of X1 to X3 are file-store timestamps of 12 to 13 December 2026 | Earlier dated copies, if they exist |
 | O-12 | `AUTHORS.md` assigned the maintainer responsibility for test design, documentation and release decisions, which was wider than the role label in this record. **CLOSED 2026-12-13:** amended to "Project Founder and Intellectual Contributor; maintainer", with no statement of sole authorship of code or implementation. `CITATION.cff` still lists the founder as author, which is citation metadata and not a role claim | Closed; kept for history |
-| O-13 | The README lists ChatGPT as the primary target while the owner's initial validation hosts are Claude and Gemini | The owner decides whether the README wording should change; it has not been changed |
+| O-13 | The README listed ChatGPT as the primary target while the owner's initial validation hosts are Claude and Gemini. Commit `9f12e62` of 13 December 2026, recorded under the owner's account, replaced the README wording with the initial validation sequence. Commit identity does not establish who made the decision (T4), so the item stays open until the owner explicitly confirms that the change was the owner's decision | The owner decides whether the README wording should change. Still open, pending the owner's explicit confirmation |
 | O-14 | Portfolio competencies need work samples | Link each competency to a repository or work record |
 | O-15 | Attribution name must match CV and academic records before external submission | The owner confirms |
 | O-16 | Claude and Gemini runtime evidence, a user study and a pilot do not exist | Real test records |
@@ -243,7 +244,7 @@ Each item states what would close it. None of them is presented in the record as
 
 1. The working statement's header says version 1.1 while its document control note says version 1.0 (resolved in the record's version history).
 2. Test counts are consistent between X1 and the repository tree. The pull request those counts were reported for is not the repository tree.
-3. `OWNER_DECISIONS.md` lists five claimed surfaces, X2 lists five hosts and the owner's initial validation targets are two (section 4). These are different levels, not contradictions, but only the first is recorded in the repository.
+3. `OWNER_DECISIONS.md` lists five claimed surfaces, X2 lists five hosts and the owner's initial validation targets are two (section 4). These are different levels, not contradictions. At the version 1.2 snapshot only the first was recorded in the repository. Since the owner's entry of 13 December 2026 (commit `ed11b0b`, included in the current snapshot), `OWNER_DECISIONS.md` also records the two initial validation targets. X2 is not in the repository.
 
 ## 8. How to repeat the checks
 

@@ -6,14 +6,14 @@
 
 | Field | Value |
 |---|---|
-| Record version | 1.2 (first repository edition); baseline text is the maintainer's working statement v1.1 of 13 December 2026 |
-| Evidence status date | 13 December 2026 |
+| Record version | 1.3 (documentation correction and snapshot update; the first repository edition was 1.2); baseline text is the maintainer's working statement v1.1 of 13 December 2026 |
+| Evidence status date | 14 December 2026 (UTC) |
 | Project role (owner-stated) | Project Founder and Intellectual Contributor |
 | Attribution name | Fia Dhatul Prima Kusuma, S.H., M.H. |
 | ORCID | [0009-0004-9627-7027](https://orcid.org/0009-0004-9627-7027) |
 | Project repository | https://github.com/fiakusuma-spec/skillscout-safety-gate |
 | Status | Internal portfolio and research record. Not a peer-reviewed publication and not a novelty-validated one. |
-| Owner approval | Commit authorised by the owner on 13 December 2026, by written instruction. The owner's G9 confirmations and ratification decisions of the same date are recorded in this version (section 1, section 6.2, Evidence Map claim G9). This is the owner's authorisation and is not an independent review. |
+| Owner approval | Version 1.2: commit authorised by the owner on 13 December 2026, by written instruction. The owner's G9 confirmations and ratification decisions of the same date are recorded (section 1, section 6.2, Evidence Map claim G9). Version 1.3: prepared on the owner's written instruction and proposed through a pull request; it takes effect only if the owner approves and merges it. This is the owner's authorisation and is not an independent review. |
 | Release status of the project | Release candidate (v1.2.1-rc.1); see [`../RELEASE_STATUS.md`](../RELEASE_STATUS.md) |
 
 ---
@@ -89,7 +89,7 @@ Each area below uses these evidence labels, defined in the Evidence Map: **VERIF
 **Intellectual significance.** The design separates a safety decision from an aggregate measure of desirability, and makes epistemic uncertainty part of the decision output instead of a footnote or a silent approval.
 
 **Evidence status.**
-- *Repository tree (VERIFIED-REPO, 13 December 2026).* The reference engine and local governance checks pass in continuous integration: 572,312 security vectors, 400 eligibility vectors, 81 suitability vectors and 54 recommendation tuples; 16 of 16 engine mutants detected; scorer self-test accepting one valid report and rejecting 23 mutated reports. See [`TESTING_AND_EVIDENCE.md`](TESTING_AND_EVIDENCE.md).
+- *Repository tree (VERIFIED-REPO, at the snapshot commit in section 5.1).* The reference engine and local governance checks pass in continuous integration: 572,312 security vectors, 400 eligibility vectors, 81 suitability vectors and 54 recommendation tuples; 16 of 16 engine mutants detected; scorer self-test accepting one valid report and rejecting 23 mutated reports. See [`TESTING_AND_EVIDENCE.md`](TESTING_AND_EVIDENCE.md).
 - *Historical baseline (HISTORICAL).* The internal consolidation audit of 12 December 2026 reported the same test counts and a passing governance check for pull request #3 of the earlier working repository. That pull request is not part of the repository history. The figures are reported here as history and are not offered as the current validation result.
 
 **Boundary.** These results are evidence about the tested rules and test suite. They do not establish that every attack class is covered, that any host behaves correctly, or that the project is independently certified. The vector count must not stand in for a description of the tested properties and limitations.
@@ -116,7 +116,7 @@ Each area below uses these evidence labels, defined in the Evidence Map: **VERIF
 
 **Contribution.** A negative or HOLD decision should not end the assistance. Where appropriate, the system identifies alternatives and assesses them under the same gates. It must not invent replacements. When no qualifying alternative is supported by evidence, it states that limitation.
 
-**Status.** The alternative-discovery rules, the SEARCH-UNAVAILABLE and NO-QUALIFYING-ALTERNATIVE states and the fixture for unavailable retrieval are VERIFIED-REPO ([`AUTOMATIC_REPLACEMENT.md`](AUTOMATIC_REPLACEMENT.md), [`REPLACEMENT_FLOW.md`](REPLACEMENT_FLOW.md)). The networked replacement tests NRT-REP-01 to NRT-REP-07 are NOT-TESTED. An explicit "safer manual path" fallback appears in the owner's roadmap but is ABSENT from the repository tree. This contribution is a documented design capability, not a runtime-validated result.
+**Status.** The alternative-discovery rules, the SEARCH-UNAVAILABLE and NO-QUALIFYING-ALTERNATIVE states and the fixture for unavailable retrieval are VERIFIED-REPO ([`AUTOMATIC_REPLACEMENT.md`](AUTOMATIC_REPLACEMENT.md), [`REPLACEMENT_FLOW.md`](REPLACEMENT_FLOW.md)). The networked replacement tests NRT-REP-01 to NRT-REP-07 are NOT-TESTED. The "safer manual path" fallback is **partially available**. When a run ends `NO-INSTALL`, the output schema (section R6) and the rubric (section 11) require a manual workflow or instruction-only alternative written only from the user's request, with no candidate text and no third-party installation. Fixture `FX-10` has an oracle for this alternative (VERIFIED-REPO). The complete safer-manual-path design in the owner's roadmap is not in the repository tree (OWNER-DOC, PLANNED). The fallback's runtime behaviour has not been tested: no runtime run is recorded. Open item O-06 remains open. Version 1.2 of this record described the fallback as absent; version 1.3 corrects that statement. This contribution is a documented design capability, not a runtime-validated result.
 
 ### 3.6 Contribution F: Adaptive clarification and progressive disclosure
 
@@ -126,13 +126,13 @@ Each area below uses these evidence labels, defined in the Evidence Map: **VERIF
 
 ### 3.7 Consolidated contribution status
 
-| Area | Design status | Implementation and evidence status (repository tree, 13 December 2026) |
+| Area | Design status | Implementation and evidence status (repository tree at the snapshot commit in section 5.1) |
 |---|---|---|
 | A. User-centred evaluation model | Documented | Partly implemented; no standalone default report |
 | B. Non-compensatory, fail-closed gate | Defined and embodied in the design | Local governance checks pass in CI; not a certification or runtime guarantee |
 | C. Decision-layer separation and consistency | Documented architecture and invariants | Engine and schema consistency tested; user comprehension untested |
 | D. Host and release evidence governance | Documented | Release-gate mechanism tested; zero runtime records; all five surfaces NOT-TESTED |
-| E. Alternatives and fallback | Documented | Offline rules and fixture present; networked tests NOT-TESTED |
+| E. Alternatives and fallback | Documented | Offline rules and fixture present; safer manual path partial (complete design PLANNED, runtime NOT-TESTED; O-06); networked tests NOT-TESTED |
 | F. Adaptive clarification and Standard/Advanced | Specified requirement | Not implemented; no behavioural tests |
 
 ### 3.8 Recorded owner product decisions (supporting record)
@@ -162,10 +162,11 @@ Principles 1 to 4 are VERIFIED-REPO in the product and governance documents. Pri
 
 | Item | Value |
 |---|---|
-| Snapshot verified at commit | `7faadf13241d76caf65248a1c9b370bdf3c99b42f4c6ee1be0ae9c8857969ec7` (44 commits in the repository history) |
+| Snapshot verified at commit | `a779f999817f6e98f783174d597429e53c92200ab217f1b49f8472752a273fb4` (51 commits in the repository history, counted with `git rev-list --count`; the tip of `main` when this snapshot was taken) |
 | Final audit of 13 December 2026 | Performed at commit `142c6f99227a54174a0c85fc755fe7a4ebcad6444ed24943fe1573f8ebd34170` (43 commits); repository integrity check clean |
-| Continuous integration at the snapshot commit | Run `49127503722`: governance job succeeded (13 steps); release job skipped by design |
-| Commits after the snapshot | Four documentation commits on 13 December 2026: the owner's ratification entry in `OWNER_DECISIONS.md`, the `AUTHORS.md` role wording, this record with the Evidence Map, and research version history. They change no engine, fixture, test, governance script or release-status file. Regenerated file hashes are the only other change. |
+| Continuous integration at the snapshot commit | Run `49201337172`: governance job succeeded (13 steps); release job skipped by design |
+| Commits between the version 1.2 snapshot and this snapshot | Seven commits after `7faadf1`, on 13 and 14 December 2026: the owner's ratification entry in `OWNER_DECISIONS.md` (`ed11b0b`); the `AUTHORS.md` role wording (`346a8b2`); this record with the Evidence Map (`0638228`); research version history (`4fabc87`); the README initial-validation wording (`9f12e62`) and its file-hash refresh (`92d69c5`); and the record of repository visibility in `governance/publication.json`, the regenerated `RELEASE_STATUS.md` and the file manifest, merged through pull request #4 (`a779f99`). None changes the engine, a fixture, a test or a governance script. |
+| Commits after the snapshot | The documentation commit that introduces record and Evidence Map version 1.3 is made after this snapshot commit. This snapshot does not cover it. |
 | Package status | RELEASE-CANDIDATE |
 | Host surfaces | Five, all NOT-TESTED, zero runtime records |
 | Independent audit, user study, external pilot | None recorded |
@@ -190,13 +191,13 @@ These five levels are different things and are kept apart.
 
 | Level | Content | Source |
 |---|---|---|
-| Documented platform scope | Four ecosystems (ChatGPT, Claude, Google Gemini, GitHub Copilot) represented by five host-surface identifiers; ChatGPT is listed as the primary integration target | [`README.md`](../README.md), [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) |
+| Documented platform scope | Four ecosystems (ChatGPT, Claude, Google Gemini, GitHub Copilot) represented by five host-surface identifiers. `PROJECT_OVERVIEW.md` lists ChatGPT as the primary integration target; since commit `9f12e62` the README states the owner's initial validation sequence instead | [`README.md`](../README.md), [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) |
 | Acceptance target | Five main hosts tested with the same acceptance tests | Owner's acceptance-target document (OWNER-DOC, source X2) |
 | Reference surface | `claude-ai`, required for the package to be called RELEASED | [`governance/surfaces.json`](../governance/surfaces.json), [`OWNER_DECISIONS.md`](../OWNER_DECISIONS.md) |
 | Owner's initial validation targets | `claude-ai` and `gemini-app` | Owner decision of 12 December 2026 (OWNER-DOC, sources X1 and X3) |
 | Runtime status of every surface | NOT-TESTED, zero runs | [`RELEASE_STATUS.md`](../RELEASE_STATUS.md) |
 
-The initial validation targets are an owner decision about the order of validation. They do not narrow the documented scope and are not compatibility claims. They were recorded in the repository's decision records on 13 December 2026 ([`OWNER_DECISIONS.md`](../OWNER_DECISIONS.md)), but the primary-target wording for ChatGPT in the README has not been reconciled with them (Evidence Map, section 7).
+The initial validation targets are an owner decision about the order of validation. They do not narrow the documented scope and are not compatibility claims. They were recorded in the repository's decision records on 13 December 2026 ([`OWNER_DECISIONS.md`](../OWNER_DECISIONS.md)). Commit `9f12e62` of 13 December 2026 replaced the README's primary-target wording for ChatGPT with this validation sequence. Whether that change records an owner decision awaits the owner's explicit confirmation (open item O-13, Evidence Map, section 6).
 
 ### 5.4 Proportionate project description
 
@@ -391,5 +392,6 @@ The target at final release is a mature, auditable and accountable Intellectual 
 | 1.0 | 2026-12-13 | Maintainer's working statement, document format. Held outside the repository. | Project Founder |
 | 1.1 | 2026-12-13 | Maintainer's working statement, markdown. Held outside the repository. | Project Founder |
 | 1.2 | 2026-12-13 | First repository edition after editorial and evidence review: (1) retitled as a living record; (2) "independently initiated" replaced, with the reason stated; (3) technical status re-based on the repository tree and kept separate from the historical audit of an unmerged pull request; (4) host targets split into documented scope, acceptance target, reference surface, initial validation targets and runtime status; (5) attribution section extended with what the repository itself records about AI assistance and delegated decisions; (6) claim traceability added through the Evidence Map; (7) living-document policy, milestone log and version history added; (8) internal version inconsistency in the source document control note resolved; (9) repository URL set to the canonical repository; (10) founder-contribution statements narrowed to what is verified, with the owner's statement and the open provenance items kept separate; (11) the personal portfolio description removed from this record; (12) AI attribution clarified; (13) "human-led" replaced throughout by "owner-directed and AI-assisted" on the owner's decision, with the term and the division of roles between human and AI defined in section 6.2 and the AI-delegate decisions stated as historical fact; (14) claim G9 limited to four listed items and marked as an owner statement; (15) the owner's narrowed confirmations of G9-a to G9-d recorded exactly (13 December 2026); (16) the owner's ratification of the 10 December decisions and recording of the 12 December decisions reflected, with the history of the AI delegate kept; (17) the amended `AUTHORS.md` role wording reflected (open item O-12 closed). Contribution areas A to F were preserved in substance. | Owner (commit authorised 13 December 2026) |
+| 1.3 | 2026-12-14 (UTC) | Documentation correction and snapshot update, on the owner's written instruction: (1) the "safer manual path" is corrected from absent to partially available, keeping apart the partial fallback documented in the repository (`NO-INSTALL` manual workflow or instruction-only alternative, fixture `FX-10`), the complete design that is not in the repository and the runtime behaviour that is not tested; open item O-06 stays open (section 3.5, Evidence Map E4 and O-06); (2) the snapshot is replaced. Previous snapshot: commit `7faadf13241d76caf65248a1c9b370bdf3c99b42f4c6ee1be0ae9c8857969ec7`, 44 commits, CI run `49127503722`. New snapshot: commit `a779f999817f6e98f783174d597429e53c92200ab217f1b49f8472752a273fb4`, 51 commits, CI run `49201337172`, with the same test counts. The documentation commit of this version comes after the snapshot and is not covered by it; (3) statements that placed the `AUTHORS.md` amendment and the 13 December 2026 owner entry after the snapshot are re-dated against the commits that are now included in it; (4) the documented-scope statements now reflect that, from commit `9f12e62`, the README states the initial validation sequence; O-13 stays open pending the owner's explicit confirmation. The final audit of 13 December 2026 and earlier history are unchanged. | Pending owner review in a pull request |
 
 **Open items before external submission.** Align the attribution name with the professional name used on the CV and academic records. Update all status statements against the latest repository and test evidence.
