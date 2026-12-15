@@ -5,7 +5,7 @@
 # Authoring note: the governance job runs on every push and pull request; the tag-triggered release job first runs on the first authorised tag.
 # Pinning: setup-python and attest-build-provenance are pinned to verified commit SHAs. Source checkout uses Git's SHA-256 repository object format to match this repository.
 # actions/attest-build-provenance v2.4.0 is pinned to its verified release commit SHA.
-# Git ref lookup checked against the official actions/attest-build-provenance repository on 2026-12-11.
+# actions/upload-artifact v4.6.2 is pinned to its verified release commit SHA.
 name: release
 
 on:
@@ -56,6 +56,16 @@ jobs:
         run: python3 -I governance/release_gate.py --check
       - name: Scorer self-test (GOV-15)
         run: python3 -I governance/score_runtime.py selftest
+      - name: Upload ready-to-install skill package for this CI run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: skillscout-safety-gate-v1.2.1-rc.1-install-package
+          path: |
+            dist/skillscout-safety-gate-v1.2.1-rc.1-skill.zip
+            dist/skillscout-safety-gate.skill
+            dist/DIST_SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
