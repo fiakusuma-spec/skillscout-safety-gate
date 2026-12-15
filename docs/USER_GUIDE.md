@@ -1,14 +1,14 @@
 # SkillScout User Guide
 
 **Applies to:** SkillScout & Safety Gate v1.2.1-rc.1  
-**Guide reviewed:** 2026-12-11
+**Guide reviewed:** 2026-12-15
 
 This guide is the single user-facing source for model/effort recommendations, quick-start steps, and prompt starters. Platform packaging and installation remain in [adapters/README.md](../adapters/README.md). For the Claude one-file upload walkthrough, see [Install SkillScout on Claude](INSTALL_CLAUDE.md). Formal test-specific model/effort observations belong in [MODEL_EFFORT_EVIDENCE.md](MODEL_EFFORT_EVIDENCE.md).
 
 ## 1. Quick start
 
 1. **Choose the host route.** The initial scope is ChatGPT, Claude, Google Gemini, and GitHub Copilot. ChatGPT has two routes: Skills and Custom GPT. Follow [the adapter guide](../adapters/README.md) for package and host-specific steps.
-2. **Download one complete package.** For Claude, use `skillscout-safety-gate-v1.2.1-rc.1-skill.zip`. It contains `SKILL.md` and both reference files. Do not upload the three Markdown files separately as three skills.
+2. **Download one complete package.** For Claude, [download SkillScout v1.2.1-rc.1 (ZIP)](https://github.com/fiakusuma-spec/skillscout-safety-gate/raw/refs/heads/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.zip?download=1). It contains `SKILL.md` and both reference files. Do not upload the three Markdown files separately as three skills.
 3. **Upload the archive once.** Follow the host-specific installation guide. For Claude, use [the one-file walkthrough](INSTALL_CLAUDE.md). A successful upload should add one skill, not three separate entries.
 4. **Confirm that all references were read.** The host must be able to read each reference completely. If one is missing, truncated, or unreadable, the runtime instructions require the assistant to stop and report incomplete initialization. Do not ask it to guess missing rules.
 5. **Choose a model and effort setting**, then describe the task and constraints using the prompt starters in section 5.

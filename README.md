@@ -12,14 +12,14 @@ In practice it is a set of instructions that you load into an AI assistant (a "s
 
 ## Install SkillScout (one file, one skill)
 
-**You only need one download:** `skillscout-safety-gate-v1.2.1-rc.1-skill.zip`.
+**Download the ready-to-upload package:** [SkillScout v1.2.1-rc.1 (ZIP)](https://github.com/fiakusuma-spec/skillscout-safety-gate/raw/refs/heads/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.zip?download=1).
 
 The ZIP already contains `SKILL.md` and both required reference files in the correct `references/` folder. Upload that ZIP once in the host's Skills upload screen. **Do not select the three Markdown files one by one.** The two reference files are part of the same skill; they are not separate skills.
 
 - **Claude:** open [the Claude installation guide](docs/INSTALL_CLAUDE.md). Upload the single skill ZIP from Settings → Plugins → Skills → Find and add more plugins → Upload a plugin.
 - **Other platforms:** follow [the platform-specific adapter guide](adapters/README.md).
 
-**Download availability:** this version is still a release candidate and has no published GitHub Release asset. For maintainers and testers, the CI workflow attaches a temporary build artifact to the successful pull-request run. Download the artifact, extract the outer GitHub Actions archive, then upload the inner `skillscout-safety-gate-v1.2.1-rc.1-skill.zip` file to Claude. A permanent one-click download will be linked here when an owner-authorised GitHub Release is published.
+**Public direct download:** the versioned skill ZIP is stored in this repository under `downloads/`. Anyone can download the ZIP directly using the link above; no GitHub Actions artifact or repository source archive is needed. [SHA-256 checksum](https://raw.githubusercontent.com/fiakusuma-spec/skillscout-safety-gate/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.sha256). This remains a release candidate, not a stable release; host-platform compatibility is still `NOT-TESTED`.
 
 Do not download the repository's source archive as a runtime skill. The source archive contains maintainer tools and documentation that are not part of the installable skill.
 

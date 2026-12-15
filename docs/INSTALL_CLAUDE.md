@@ -5,11 +5,9 @@
 
 ## Before you start
 
-Download the complete skill ZIP from the project's authorised GitHub Release, or from the temporary CI artifact linked by the maintainer for a release-candidate test.
+Download the complete skill ZIP directly: [SkillScout v1.2.1-rc.1 (ZIP)](https://github.com/fiakusuma-spec/skillscout-safety-gate/raw/refs/heads/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.zip?download=1). You can optionally verify the downloaded file against the [SHA-256 checksum](https://raw.githubusercontent.com/fiakusuma-spec/skillscout-safety-gate/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.sha256).
 
-If you download a GitHub Actions artifact, extract that outer artifact archive first. Inside it, select the actual file named `skillscout-safety-gate-v1.2.1-rc.1-skill.zip`.
-
-Do not use the repository source ZIP. Do not upload the three Markdown files separately.
+This link downloads the actual SkillScout package, not the repository source ZIP and not a GitHub Actions artifact. Do not upload the three Markdown files separately.
 
 ## Install
 
