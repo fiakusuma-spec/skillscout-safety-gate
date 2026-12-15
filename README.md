@@ -4,54 +4,70 @@
 
 [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Apache-2.0 licence](LICENSE) · [Citation](CITATION.cff) · [Release status](RELEASE_STATUS.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md)
 
-> Evaluate AI tools and agent capabilities before you adopt them. Evidence first. Security decisions are fail-closed. No candidate is installed, executed, connected, authorised, or paid for by SkillScout.
+> Evaluate AI tools and agent capabilities before you adopt them. Evidence first. The security decision is fail-closed by design. SkillScout's instructions forbid installing, executing, connecting, authorising, or paying for any candidate; they are instructions to the host model, not technical enforcement.
 
 SkillScout & Safety Gate is a vendor-neutral, instruction-only framework for discovering and evaluating AI tools, agent skills, MCP servers, plugins, extensions, and integrations. It helps users make a traceable adoption decision by separating verified evidence from claims, user-provided information, and unresolved unknowns.
 
-**Release boundary:** v1.2.1-rc.1 is not a stable release. The initial product scope is **four ecosystems: ChatGPT, Claude, Google Gemini, and GitHub Copilot**. ChatGPT has two distinct adapter routes, so the release records five testable host surfaces. The owner's initial validation sequence is `claude-ai`, followed by `gemini-app`. All five currently remain `NOT-TESTED`; see [`RELEASE_STATUS.md`](RELEASE_STATUS.md).
+In practice it is a set of instructions that you load into an AI assistant (a "skill finder"), not an application, service, or scanner. For the task you describe, it reviews the candidates you name and, where the host provides search or fetch tools, can also look for candidates itself; without those tools it reviews only the material you supply. Only when the requested candidate is not actionable does it run a further search for alternatives, and that is one bounded pass, not an open-ended hunt, and again only if the host provides those tools. It applies the Safety Gate, a fail-closed, non-compensatory security review, before any eligibility, task suitability, recommendation, score, or rank is given. A candidate that cannot be fully reviewed stays blocked. It is meant for researchers, educators, developers, students, and organisations that assess AI tools before adoption; the project does not claim production maturity.
+
+## Status
+
+Checked on 2026-12-15. If this table and the generated records differ, [`RELEASE_STATUS.md`](RELEASE_STATUS.md) and [`governance/publication.json`](governance/publication.json) are authoritative.
+
+| Dimension | State |
+|---|---|
+| **Repository** | **PUBLIC.** Visibility is a repository setting; it is not a product release. |
+| **Product** | **RELEASE-CANDIDATE**, v1.2.1-rc.1. Not a stable release. No tag, GitHub Release, or build attestation is recorded. |
+| **Host platforms** | Four ecosystems (ChatGPT, Claude, Google Gemini, GitHub Copilot) in five host surfaces. All five are `NOT-TESTED`; no runtime evidence is recorded. |
+| **Evidence** | Offline governance checks only. Nothing has been validated on a host platform. See [Evidence status](#evidence-status). |
 
 ## At a glance
 
 | | What SkillScout does |
 |---|---|
-| **Purpose** | Helps users evaluate a candidate before installing, connecting, authorising, or relying on it. |
 | **Inputs** | User task, must-haves, must-not constraints, data sensitivity, platform, and candidate evidence. |
 | **Method** | Evidence inventory, security checks, hard rules, eligibility, task suitability, recommendation, and bounded replacement review. |
-| **Outputs** | Plain-language explanation (R0) and structured, machine-readable report blocks (R1–R9). |
-| **Safety boundary** | Static/instruction-based review only. It does not execute candidate code or perform actions on the user's accounts or data. |
-| **Current status** | Release candidate; platform compatibility has not yet been established. |
+| **Outputs** | A plain-language summary (R0), structured report sections (R1–R8, plus A–I for each Tier 1 candidate), and mandatory machine-readable blocks (R9). R0 explains; it cannot change R9. |
+| **Safety boundary** | Designed for static, instruction-based review only. Its instructions forbid executing candidate code or acting on the user's accounts or data; it cannot technically enforce this, and host permissions are separate. The user decides on, and performs, any installation or other operation. |
 
-## Why this is different
+## Design principles
 
 - **Evidence is not popularity.** Stars, downloads, ratings, convenience, and feature quality cannot compensate for a security failure or unknown state.
 - **Security and suitability stay separate.** Security decision, gate clearance, eligibility, task suitability, recommendation, quality score, and ranking are distinct outputs.
 - **Unknown stays unknown.** Missing, incomplete, blocked, or unverified evidence is never silently upgraded to a pass.
-- **Alternatives face the same gate.** When the requested candidate is not actionable, SkillScout can perform one bounded supplemental discovery pass for up to three Tier 1 alternatives. Every alternative must pass the same checks. No alternative is installed automatically.
-- **The user keeps control.** SkillScout does not install, execute, connect, authorise, pay for, publish, or modify an evaluated candidate.
+- **Alternatives face the same gate.** When the requested candidate is not actionable, SkillScout can run one bounded discovery pass for up to three Tier 1 alternatives, if the host provides search or fetch tools; otherwise it reports `SEARCH-UNAVAILABLE` and invents no candidate. Every alternative must pass the same checks, and none is installed automatically. Successful networked replacement selection is `NOT-TESTED`.
 
 ## How the evaluation works
 
 ```mermaid
 flowchart TB
-  U[User task and constraints] --> R[Requirements and candidate inventory]
-  R --> E[Evidence and artifact identity]
-  E --> S[Security checks S1-S10 / B1-B3]
-  S --> H[Hard rules H1-H13]
-  H --> D[Security decision D1-D6]
-  D --> L[Eligibility and platform fit]
-  L --> T[Task suitability]
-  T --> Q[Quality score and ranking]
-  Q --> O[R0 explanation and R1-R9 report]
-  O --> X{Original candidate actionable?}
-  X -->|Yes| A[Candidate-scoped next steps]
-  X -->|No| N[Bounded replacement discovery]
-  N --> G[Same complete gates for every alternative]
-  G --> O
+  U["R1: task and constraints"] --> I["Discovery and candidate inventory, R2 and R3"]
+  I --> P["Security checks S1-S10 and B1-B3, hard rules H1-H13"]
+  P --> D["Security decision D1-D6"]
+  D --> L["Eligibility E1-E2 and task suitability T1"]
+  L --> M["Recommendation"]
+  M --> X{"Requested candidate is ADOPT or LIMITED-TRIAL?"}
+  X -->|Yes| Q
+  X -->|No| K{"Qualifying alternative among inventoried candidates?"}
+  K -->|Yes| Q
+  K -->|No| S{"Search or fetch tools available?"}
+  S -->|No| SU["SEARCH-UNAVAILABLE"]
+  S -->|Yes| B["One bounded pass: up to three more candidates, same R1"]
+  B --> A["Each alternative passes the same S and B checks, H rules, D1-D6, E, T1 and recommendation"]
+  A --> F{"Qualifying alternative found?"}
+  F -->|Yes| Q
+  F -->|No| NQ["NO-QUALIFYING-ALTERNATIVE and NO-INSTALL"]
+  Q["Quality score and ranking, ADOPT and LIMITED-TRIAL only"] --> O
+  SU --> O
+  NQ --> O
+  O["R0 explanation and R1-R9 report, R7 steps only for ADOPT or LIMITED-TRIAL candidates"]
   subgraph Maintainer tools
-    F[Fixtures and oracles] --> V[Reference engine and validators]
-    V --> C[CI, mutation checks, release gate]
+    FX["Fixtures and oracles"] --> V["Reference engine and validators"]
+    V --> C["CI, mutation checks, release gate"]
   end
 ```
+
+Tier 0 reviews metadata and provenance only; Tier 1 is static inspection of the exact in-scope artifacts, without execution (dynamic Tier 2 testing is outside this version). Tracks B, MIXED, and TRACK-UNKNOWN (hosted or unclassified components) never reach full clearance. S and B are security checks, H are hard rules, D1–D6 is the ordered decision table, R0–R9 are report sections, and Q1–Q9 are the scoring and ranking rules. A *qualifying alternative* is a distinct, independently identified candidate that has passed the same review, is `ADOPT` or `LIMITED-TRIAL`, `ELIGIBLE`, and `SUITABLE` for the exact surface and must-haves, and has an exact reviewed target; a fork or rename does not inherit clearance. The diagram is explanatory; [`skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md`](skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md) and [`TECHNICAL_SPECIFICATION.md`](TECHNICAL_SPECIFICATION.md) remain authoritative.
 
 The installable skill is instruction-only. The reference decision engine, fixture/oracle checks, runtime scorer, and release governance are maintainer tools; they are not shipped inside the runtime skill. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for component boundaries and trust assumptions.
 
@@ -66,9 +82,20 @@ Four ecosystems are in scope. There are five host-surface IDs because ChatGPT ha
 | **Google Gemini** | `gemini-app` | Skill archive or folder, subject to the host's current upload options | 2 | `NOT-TESTED` |
 | **GitHub Copilot** | `github-copilot` | `skillscout-safety-gate/` skill folder | Not in the initial validation pair | `NOT-TESTED` |
 
-These are target integration routes, not compatibility claims. A route may be called supported only after its required runtime evidence is recorded and [`RELEASE_STATUS.md`](RELEASE_STATUS.md) marks that exact surface `SUPPORTED`. The current status file is generated by the release gate and must not be edited by hand.
+These are target integration routes, not compatibility claims. They follow the sources listed in [`governance/surfaces.json`](governance/surfaces.json), read on 2026-12-10 (vendor documentation, plus one community report); none has been exercised at runtime. A route may be called supported only after its required runtime evidence is recorded and [`RELEASE_STATUS.md`](RELEASE_STATUS.md) marks that exact surface `SUPPORTED`. The release gate cannot mark any surface `SUPPORTED` while the networked fixture suite is empty, regardless of how the core fixtures score; `RELEASE_STATUS.md` records its size. That file is generated by the release gate and must not be edited by hand.
 
-Installation instructions and platform-specific caveats: [`adapters/README.md`](adapters/README.md). For model/effort selection, quick-start guidance, and prompt starters, see the [User Guide](docs/USER_GUIDE.md).
+## Evidence status
+
+Four kinds of evidence are kept apart. At the date recorded under [Status](#status), only the first qualifies as release evidence for this release candidate.
+
+| Evidence | State for v1.2.1-rc.1 |
+|---|---|
+| **Local governance checks** (offline): package integrity, reference decision-engine invariants, fixtures and oracles, mutation checks, scorer self-test, reproducible build | Recorded as passing in [`docs/TESTING_AND_EVIDENCE.md`](docs/TESTING_AND_EVIDENCE.md); rerun them with the commands under [Verification](#verification). They test the specification and its reference engine, not any host platform. |
+| **Shadow runs**: authoring-time model runs used to find defects early | Not release evidence. Run by sub-agents of one model on earlier release-candidate drafts, so they do not transfer to this release ([`tests/shadow-runs/`](tests/shadow-runs/SHADOW_RUNS_2026-12-10.md)). |
+| **Runtime platform tests**: raw model output on a named host surface, scored against frozen fixtures | None recorded; all five surfaces are `NOT-TESTED` ([`tests/records/`](tests/records/README.md)). |
+| **Independent audit**: review by someone other than the maintainer and the authoring assistants | None completed. A local, non-independent audit summary exists: [`docs/FINAL_AUDIT_SUMMARY_v1.2.1-rc.1.md`](docs/FINAL_AUDIT_SUMMARY_v1.2.1-rc.1.md). |
+
+The offline fixtures exercise fail-closed outcomes only: their oracles expect HOLD, REJECT, or DO-NOT-ADOPT. No positive recommendation (ADOPT or LIMITED-TRIAL) has been demonstrated end to end on any host, and networked replacement discovery has not been tested; those paths await a networked suite that does not exist yet.
 
 ## Example decision
 
@@ -98,17 +125,23 @@ SkillScout inspects candidate material as untrusted data. Candidate READMEs, web
 
 SkillScout is **not** an antivirus, malware scanner, sandbox, certification, technical enforcement layer, or guarantee of safety. It cannot control host-platform behaviour or prove the absence of malicious behaviour in a candidate. Its conclusions are scoped to the evidence actually available and must preserve unknowns and limitations.
 
+Many chat surfaces cannot retrieve raw files with completeness information, so Track A candidates there usually stay `INCOMPLETE` and the run ends `NO-INSTALL`. Without any retrieval tools, SkillScout can reject on content it reads verbatim but cannot clear anything. This is fail-closed behaviour, not a defect.
+
 See [`SECURITY.md`](SECURITY.md), [`docs/SECURITY_AND_TRUST_MODEL.md`](docs/SECURITY_AND_TRUST_MODEL.md), and [`skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md`](skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md).
 
-## Build and try
+## Get the package and try it
 
-Build the local distribution packages from the repository root (Python 3.9+, standard library only):
+Until a release is published (see [Status](#status)), build the packages locally from the repository root (Python 3.9+, standard library only):
 
 ```bash
 python3 -I governance/build_release.py
 ```
 
-The generated `dist/` folder contains the skill package and the ChatGPT Custom GPT package. Do not commit generated `dist/` or cache files. Follow [`adapters/README.md`](adapters/README.md) for the relevant host route. Then follow [`tests/RUNTIME_TEST_RUNBOOK.md`](tests/RUNTIME_TEST_RUNBOOK.md) and preserve raw evidence for each platform run.
+The build writes to `dist/`: the skill package (`.zip`, plus a byte-identical `.skill` copy), the ChatGPT Custom GPT package, `DIST_SHA256SUMS.txt`, and a source archive. Upload only the skill or Custom GPT package; **do not upload the source archive as a runtime skill**. The command also rewrites two tracked records, `RELEASE_DIGESTS.txt` and `FILE_HASHES_SHA256.txt`; if `git diff` then shows changes in them, the committed records are out of date for the current sources. Do not commit generated `dist/` or cache files.
+
+1. Install the package on a host route by following [`adapters/README.md`](adapters/README.md). Prompt starters and model/effort guidance are in the [User Guide](docs/USER_GUIDE.md).
+2. Ask for a task, then read R0 first and check it against R9. HOLD, REJECT, and DO-NOT-ADOPT are not approvals and come with no install steps.
+3. To produce platform evidence, follow [`tests/RUNTIME_TEST_RUNBOOK.md`](tests/RUNTIME_TEST_RUNBOOK.md) and preserve raw evidence for each run.
 
 ## Verification
 
@@ -125,7 +158,9 @@ python3 -I governance/release_gate.py --check
 python3 -I governance/score_runtime.py selftest
 ```
 
-These offline governance checks test package integrity, deterministic decision invariants, fixtures/oracles, mutation resistance, scoring contracts, and release-gate consistency. They do **not** establish compatibility on ChatGPT, Claude, Gemini, or Copilot. Runtime evidence is tracked separately in [`docs/TESTING_AND_EVIDENCE.md`](docs/TESTING_AND_EVIDENCE.md) and [`RELEASE_STATUS.md`](RELEASE_STATUS.md).
+The checks print PASS and exit 0 on success; the plain build (second command) prints the archive digests instead, after which `git diff --exit-code RELEASE_DIGESTS.txt FILE_HASHES_SHA256.txt` must report no change. CI runs these commands plus that check on pushes to `main` and on every pull request. Its workflow is named `release`, but the release job runs only for a `v*` tag, so a passing run is not a release.
+
+These offline checks test package integrity, deterministic decision invariants, fixtures/oracles, mutation resistance, scoring contracts, and release-gate consistency. They do **not** establish compatibility on ChatGPT, Claude, Gemini, or Copilot. Runtime evidence is tracked in [`docs/TESTING_AND_EVIDENCE.md`](docs/TESTING_AND_EVIDENCE.md) and [`RELEASE_STATUS.md`](RELEASE_STATUS.md).
 
 ## Repository layout
 
@@ -143,6 +178,7 @@ Repository structure: [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 ## Project documentation
 
 - [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Technical specification](TECHNICAL_SPECIFICATION.md)
 - [User guide: models, effort and prompt library](docs/USER_GUIDE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Product DNA](docs/PRODUCT_DNA.md)
@@ -151,8 +187,8 @@ Repository structure: [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 - [Security and trust model](docs/SECURITY_AND_TRUST_MODEL.md)
 - [Testing and evidence](docs/TESTING_AND_EVIDENCE.md)
 - [Runtime test runbook](tests/RUNTIME_TEST_RUNBOOK.md)
-- [Research contribution](docs/RESEARCH_CONTRIBUTION.md)
-- [Release history](docs/RELEASE_HISTORY.md)
+- [Research contribution](docs/RESEARCH_CONTRIBUTION.md) and [research status](research/README.md) (working paper in preparation; not peer-reviewed)
+- [Changelog](CHANGELOG.md) · [Release history](docs/RELEASE_HISTORY.md) · [Owner decisions](OWNER_DECISIONS.md)
 
 ## Maintainers and contribution
 
@@ -162,4 +198,4 @@ Before reviewing or changing this repository, read [`AGENTS.md`](AGENTS.md) and 
 **Maintainer:** Fia Dhatul Prima Kusuma  
 **Canonical repository:** [fiakusuma-spec/skillscout-safety-gate](https://github.com/fiakusuma-spec/skillscout-safety-gate).
 
-Release status, package digests, and attestation information must be read from the versioned repository records. No stable/public release or build attestation is claimed for this release candidate.
+Release status, package digests, and attestation information must be read from the versioned repository records. Repository visibility is separate from product release: no stable release, tag, GitHub Release, or build attestation is claimed for this release candidate. The digests show artefact integrity and reproducibility only; they are not a signed attestation of origin.
