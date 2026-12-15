@@ -2,7 +2,7 @@
 
 ## Start here: one package, one skill
 
-For Claude, download and upload **one file only**:
+For Claude, download and upload **[one file only (ZIP)](https://github.com/fiakusuma-spec/skillscout-safety-gate/raw/refs/heads/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.zip?download=1)**:
 
 `skillscout-safety-gate-v1.2.1-rc.1-skill.zip`
 
