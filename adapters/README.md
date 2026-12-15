@@ -20,7 +20,7 @@ Do not upload the three Markdown files separately. Claude treats separately uplo
 
 For a one-off conversation, attaching all three Markdown files can be used as a temporary document-based workflow, but it is not a persistent skill installation. For persistent installation, use the single archive.
 
-**Current release-candidate availability:** no GitHub Release asset is published for v1.2.1-rc.1. A successful pull-request CI run provides a temporary GitHub Actions build artifact for maintainers/testers. Extract the downloaded Actions artifact archive and upload the inner `skillscout-safety-gate-v1.2.1-rc.1-skill.zip`. Once an owner-authorised GitHub Release is published, use its direct skill ZIP or `.skill` asset instead.
+**Direct public download:** use the [single ready-to-upload ZIP](https://github.com/fiakusuma-spec/skillscout-safety-gate/raw/refs/heads/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.zip?download=1) or verify it with the [SHA-256 checksum](https://raw.githubusercontent.com/fiakusuma-spec/skillscout-safety-gate/main/downloads/skillscout-safety-gate-v1.2.1-rc.1-skill.sha256). Download the ZIP itself; do not download the repository source archive or a GitHub Actions artifact. v1.2.1-rc.1 remains a release candidate, not a stable release.
 
 ## Platform scope
 
