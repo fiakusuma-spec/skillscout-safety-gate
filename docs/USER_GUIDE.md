@@ -3,21 +3,22 @@
 **Applies to:** SkillScout & Safety Gate v1.2.1-rc.1  
 **Guide reviewed:** 2026-12-11
 
-This guide is the single user-facing source for model/effort recommendations, quick-start steps, and prompt starters. Platform packaging and installation remain in [adapters/README.md](../adapters/README.md). Formal test-specific model/effort observations belong in [MODEL_EFFORT_EVIDENCE.md](MODEL_EFFORT_EVIDENCE.md).
+This guide is the single user-facing source for model/effort recommendations, quick-start steps, and prompt starters. Platform packaging and installation remain in [adapters/README.md](../adapters/README.md). For the Claude one-file upload walkthrough, see [Install SkillScout on Claude](INSTALL_CLAUDE.md). Formal test-specific model/effort observations belong in [MODEL_EFFORT_EVIDENCE.md](MODEL_EFFORT_EVIDENCE.md).
 
 ## 1. Quick start
 
 1. **Choose the host route.** The initial scope is ChatGPT, Claude, Google Gemini, and GitHub Copilot. ChatGPT has two routes: Skills and Custom GPT. Follow [the adapter guide](../adapters/README.md) for package and host-specific steps.
-2. **Load the complete runtime material.** The runtime consists of [SKILL.md](../skillscout-safety-gate/SKILL.md), [OUTPUT_SCHEMA.md](../skillscout-safety-gate/references/OUTPUT_SCHEMA.md), and [SECURITY_AND_QUALITY_RUBRIC.md](../skillscout-safety-gate/references/SECURITY_AND_QUALITY_RUBRIC.md). For a one-off chat where attachments are supported, attach all three files to a new conversation. Do not upload the full source repository or maintainer-only governance folder.
-3. **Confirm that all files were read.** The host must be able to read each file completely. If one is missing, truncated, or unreadable, the runtime instructions require the assistant to stop and report incomplete initialization. Do not ask it to guess missing rules.
-4. **Choose a model and effort setting.** Use section 3 as a starting point. These are efficiency recommendations, not security controls or compatibility claims.
-5. **Describe the task and constraints.** Use the five-part prompt formula or a prompt starter in section 5.
-6. **Review the report before acting.** Read R0 and check that it agrees with structured sections R1-R9. SkillScout does not install, connect, authorise, pay for, publish, or modify a candidate.
+2. **Download one complete package.** For Claude, use `skillscout-safety-gate-v1.2.1-rc.1-skill.zip`. It contains `SKILL.md` and both reference files. Do not upload the three Markdown files separately as three skills.
+3. **Upload the archive once.** Follow the host-specific installation guide. For Claude, use [the one-file walkthrough](INSTALL_CLAUDE.md). A successful upload should add one skill, not three separate entries.
+4. **Confirm that all references were read.** The host must be able to read each reference completely. If one is missing, truncated, or unreadable, the runtime instructions require the assistant to stop and report incomplete initialization. Do not ask it to guess missing rules.
+5. **Choose a model and effort setting**, then describe the task and constraints using the prompt starters in section 5.
+6. **Review the report before acting.** Read R0 first and check it against R9. HOLD, REJECT, and DO-NOT-ADOPT are not approvals and come with no install steps.
 
 ### One-off chat versus persistent installation
 
-- **One-off chat:** attach the three runtime Markdown files to each new conversation, where the host supports file attachments. This is manual and non-persistent; a new chat may not retain the files.
-- **Persistent host installation:** use the platform-specific package and steps in [adapters/README.md](../adapters/README.md).
+- **One-off chat:** attach the three runtime Markdown files to a conversation only when a host cannot load the skill archive. This is a temporary, document-based fallback; it does not install a persistent skill.
+- **Persistent installation:** upload the single host-specific skill archive or `.skill` package. It contains the skill instructions and both references in the required folder structure.
+- **Do not upload three Markdown files as three separate skills.** The two references do not contain skill frontmatter and are not independent skills.
 - **Do not use the source ZIP as a runtime upload.** It contains maintainer documentation and governance material beyond the installable skill. Use only the package produced by the documented build process.
 
 ## 2. Model selection principles
@@ -155,6 +156,7 @@ Use any natural language. Replace bracketed fields with the user's actual needs.
 ## Related documents
 
 - [Platform packaging and installation](../adapters/README.md)
+- [Claude installation walkthrough](INSTALL_CLAUDE.md)
 - [Model and effort evidence log](MODEL_EFFORT_EVIDENCE.md)
 - [Testing and evidence policy](TESTING_AND_EVIDENCE.md)
 - [Runtime test runbook](../tests/RUNTIME_TEST_RUNBOOK.md)

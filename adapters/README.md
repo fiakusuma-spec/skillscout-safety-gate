@@ -1,5 +1,27 @@
 # Installing SkillScout on each surface (v1.2.1-rc.1)
 
+## Start here: one package, one skill
+
+For Claude, download and upload **one file only**:
+
+`skillscout-safety-gate-v1.2.1-rc.1-skill.zip`
+
+That ZIP contains the complete runtime skill:
+
+```text
+skillscout-safety-gate/
+├── SKILL.md
+└── references/
+    ├── SECURITY_AND_QUALITY_RUBRIC.md
+    └── OUTPUT_SCHEMA.md
+```
+
+Do not upload the three Markdown files separately. Claude treats separately uploaded skill files as separate skill/plugin candidates, which can make the reference files fail validation because they do not have skill frontmatter. The references are data files loaded by `SKILL.md`, not independent skills.
+
+For a one-off conversation, attaching all three Markdown files can be used as a temporary document-based workflow, but it is not a persistent skill installation. For persistent installation, use the single archive.
+
+**Current release-candidate availability:** no GitHub Release asset is published for v1.2.1-rc.1. A successful pull-request CI run provides a temporary GitHub Actions build artifact for maintainers/testers. Extract the downloaded Actions artifact archive and upload the inner `skillscout-safety-gate-v1.2.1-rc.1-skill.zip`. Once an owner-authorised GitHub Release is published, use its direct skill ZIP or `.skill` asset instead.
+
 ## Platform scope
 
 The initial product scope covers **four ecosystems**: ChatGPT, Claude, Google Gemini, and GitHub Copilot. The release tracks **five host surfaces** because ChatGPT has two different deployment routes: ChatGPT Skills and the ChatGPT custom GPT adapter. These are two routes within one ecosystem, not two separate target ecosystems.
@@ -14,7 +36,7 @@ Platform steps follow vendor documentation read on 2026-12-10; the pages are lis
 
 | Surface ID | Install | Vendor documentation |
 |---|---|---|
-| `claude-ai` | Save the `skillscout-safety-gate.skill` file from the chat, if your organisation allows that, or upload `skillscout-safety-gate-v1.2.1-rc.1-skill.zip` in Claude's Settings under Skills. Code execution must be enabled for custom skills. The ZIP holds one folder, `skillscout-safety-gate/`, as Claude requires. | support.claude.com, "How to create custom skills" |
+| `claude-ai` | Upload the single `skillscout-safety-gate-v1.2.1-rc.1-skill.zip` in Claude's Settings → Plugins → Skills → Find and add more plugins → Upload a plugin. Do not upload `SKILL.md` plus the reference files as three separate skill uploads. | support.claude.com, "How to create custom skills" |
 | `gemini-app` | On gemini.google.com (web) or the Gemini Mac app, open the Skills page from the sidebar (under Settings or Customize, depending on your version) and choose Upload. Upload the skill ZIP or folder if your version offers that; otherwise upload `SKILL.md` and add the two files in `references/` as the skill's files (SKILL.md finds them by name). The mobile apps cannot upload skill files. All files are plain text (`.md`), far under the 100 MB per-skill limit. | support.google.com/gemini, "About the transition from Gems to skills" |
 | `chatgpt-skills` | ChatGPT Business, Enterprise, Healthcare or Edu: Plugins → Skills tab → Add → Upload from your computer → the skill ZIP. ChatGPT scans uploads before they become available. | help.openai.com, "Skills in ChatGPT" |
 | `chatgpt-gpt` | Plans without Skills: create a custom GPT. The 8,000-character instruction limit is enforced by the GPT editor (a community report; no dated help article states it). Paste `INSTRUCTIONS.txt` from `…-chatgpt-gpt.zip` into Instructions (about 7,900 of the 8,000 characters allowed; GOV-12 enforces the limit). Upload the three files in `knowledge/` as Knowledge. Enable web search; disable code execution and image generation. | help.openai.com, custom GPTs |
