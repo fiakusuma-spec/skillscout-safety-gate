@@ -1,7 +1,7 @@
 # SkillScout User Guide
 
 **Applies to:** SkillScout & Safety Gate v1.2.1-rc.1  
-**Guide reviewed:** 2026-12-11
+**Guide reviewed:** 2026-12-15
 
 This guide is the single user-facing source for model/effort recommendations, quick-start steps, and prompt starters. Platform packaging and installation remain in [adapters/README.md](../adapters/README.md). For the Claude one-file upload walkthrough, see [Install SkillScout on Claude](INSTALL_CLAUDE.md). Formal test-specific model/effort observations belong in [MODEL_EFFORT_EVIDENCE.md](MODEL_EFFORT_EVIDENCE.md).
 
